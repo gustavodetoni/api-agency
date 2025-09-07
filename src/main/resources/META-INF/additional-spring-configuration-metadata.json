@@ -1,0 +1,24 @@
+{
+  "properties": [
+    {
+      "name": "jwt.expiration.access",
+      "type": "java.lang.String",
+      "description": "Tempo de expiração do token de acesso (em milissegundos)."
+    },
+    {
+      "name": "jwt.secret.access",
+      "type": "java.lang.String",
+      "description": "Chave secreta usada para assinar e validar o token de acesso."
+    },
+    {
+      "name": "jwt.secret.refresh",
+      "type": "java.lang.String",
+      "description": "Chave secreta usada para assinar e validar o token de refresh."
+    },
+    {
+      "name": "jwt.expiration.refresh",
+      "type": "java.lang.String",
+      "description": "Tempo de expiração do token de refresh (em milissegundos)."
+    }
+  ]
+}
