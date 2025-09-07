@@ -1,11 +1,15 @@
 package com.gustavo.challenge.application.service;
 
-import com.gustavo.challenge.domain.model.Role;
+import com.gustavo.challenge.domain.exception.InvalidTokenException;
+import com.gustavo.challenge.domain.exception.AlreadyExistsException;
+import com.gustavo.challenge.domain.exception.NotFoundException;
 import com.gustavo.challenge.domain.model.User;
 import com.gustavo.challenge.domain.repository.UserRepository;
 import com.gustavo.challenge.infrastructure.dto.AuthResponse;
 import com.gustavo.challenge.infrastructure.dto.LoginRequest;
 import com.gustavo.challenge.infrastructure.dto.RegisterRequest;
+import com.gustavo.challenge.infrastructure.mapper.UserMapper;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -20,17 +24,14 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
+    private final UserMapper userMapper;
 
     public void register(RegisterRequest request) {
         if (userRepository.findByEmail(request.getEmail()).isPresent()) {
-            throw new RuntimeException("Email already exists.");
+            throw new AlreadyExistsException(request.getEmail());
         }
-        var user = User.builder()
-                .name(request.getName())
-                .email(request.getEmail())
-                .password(passwordEncoder.encode(request.getPassword()))
-                .role(Role.USER)
-                .build();
+
+        User user = userMapper.toEntity(request, passwordEncoder.encode(request.getPassword()));
         userRepository.save(user);
     }
 
@@ -38,7 +39,7 @@ public class AuthService {
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword()));
         var user = userRepository.findByEmail(request.getEmail())
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new NotFoundException(request.getEmail()));
         var accessToken = jwtService.generateAccessToken(user.getEmail(), user.getRole());
         var refreshToken = jwtService.generateRefreshToken(user.getEmail(), user.getRole());
         var response = new AuthResponse(accessToken, refreshToken);
@@ -46,12 +47,13 @@ public class AuthService {
     }
 
     public String refreshToken(String token) {
-        if (jwtService.isRefreshTokenValid(token)) {
-            String email = jwtService.extractEmailFromRefreshToken(token);
-            var user = userRepository.findByEmail(email)
-                    .orElseThrow(() -> new RuntimeException("User not found"));
-            return jwtService.generateAccessToken(email, user.getRole());
+        if (!jwtService.isRefreshTokenValid(token)) {
+            throw new InvalidTokenException("Invalid Refresh Token");
         }
-        throw new RuntimeException("Invalid or expired refresh token");
+
+        String email = jwtService.extractEmailFromRefreshToken(token);
+        var user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new NotFoundException(email));
+        return jwtService.generateAccessToken(email, user.getRole());
     }
 }

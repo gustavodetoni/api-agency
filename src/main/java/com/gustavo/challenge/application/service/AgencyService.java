@@ -4,9 +4,11 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.gustavo.challenge.domain.exception.AlreadyExistsException;
 import com.gustavo.challenge.domain.model.Agency;
 import com.gustavo.challenge.domain.repository.AgencyRepository;
 import com.gustavo.challenge.infrastructure.dto.AgencyRequest;
+import com.gustavo.challenge.infrastructure.mapper.AgencyMapper;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -18,6 +20,7 @@ public class AgencyService {
 
     private final AgencyRepository agencyRepository;
     private final CacheService cacheService;
+    private final AgencyMapper agencyMapper;
     private static final String AGENCIES_CACHE_KEY = "agencies:all";
 
     public List<Agency> getAllAgencies() {
@@ -41,15 +44,10 @@ public class AgencyService {
     public void registerAgency(AgencyRequest request) {
         if (agencyRepository.existsByName(request.getName())) {
             log.warn("Tentativa de cadastro de agência com nome duplicado: {}", request.getName());
-            throw new IllegalArgumentException("Já existe uma agência com o nome: " + request.getName());
+            throw new AlreadyExistsException("Agency with name " + request.getName() + " already exists");
         }
 
-        Agency agency = Agency.builder()
-                .name(request.getName())
-                .posX(request.getPosX())
-                .posY(request.getPosY())
-                .build();
-
+        Agency agency = agencyMapper.toEntity(request);
         agencyRepository.save(agency);
         invalidateAgenciesCache();
 

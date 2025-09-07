@@ -87,7 +87,7 @@ public class CacheService {
                 return "hit";
             }
 
-            return "bypass";
+            return "miss";
         } catch (Exception error) {
             log.error("Erro ao obter status do cache para chave: {}", cacheKey, error);
             return "MISS";

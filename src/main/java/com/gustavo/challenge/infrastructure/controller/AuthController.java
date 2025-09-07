@@ -5,29 +5,35 @@ import com.gustavo.challenge.infrastructure.dto.AuthResponse;
 import com.gustavo.challenge.infrastructure.dto.LoginRequest;
 import com.gustavo.challenge.infrastructure.dto.RefreshTokenRequest;
 import com.gustavo.challenge.infrastructure.dto.RegisterRequest;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+@Slf4j
 @RestController
 @RequestMapping("/auth")
 @RequiredArgsConstructor
-@Slf4j
+@Tag(name = "Autenticação", description = "Operações de autenticação e autorização de usuários")
 public class AuthController {
 
     private final AuthService authService;
 
     @PostMapping("/register")
+    @Operation(summary = "Registrar novo usuário", description = "Endpoint para registro de novos usuários no sistema")
     public ResponseEntity<String> register(@RequestBody RegisterRequest request) {
         log.info("Inicio da criação do usuário::AuthController");
         authService.register(request);
         log.info("Usuário criado com sucesso::AuthController");
-        return ResponseEntity.ok("User registered successfully!");
+        return ResponseEntity.ok("Usuário criado com sucesso");
     }
 
     @PostMapping("/login")
+    @Operation(summary = "Realizar login", description = "Autentica o usuário e retorna tokens de acesso (JWT) e refresh para uso nas demais operações da API.")
     public ResponseEntity<AuthResponse> login(@RequestBody LoginRequest request) {
         log.info("Inicio do login do usuário::AuthController");
         AuthResponse response = authService.login(request);
@@ -36,6 +42,7 @@ public class AuthController {
     }
 
     @PostMapping("/refresh")
+    @Operation(summary = "Renovar token de acesso", description = "Gera um novo token de acesso utilizando o refresh token válido, mantendo a sessão do usuário ativa.")
     public ResponseEntity<AuthResponse> refreshToken(@RequestBody RefreshTokenRequest request) {
         log.info("Inicio do refresh token do usuário::AuthController");
         String newAccessToken = authService.refreshToken(request.getRefreshToken());
