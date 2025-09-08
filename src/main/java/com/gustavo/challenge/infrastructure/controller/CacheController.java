@@ -22,9 +22,9 @@ public class CacheController {
     @DeleteMapping("/clear-all")
     @Operation(summary = "Limpar todo o cache", description = "Remove todos os dados armazenados no cache Redis.")
     public ResponseEntity<String> clearAllCache() {
-        log.info("Inicio do clear all cache::CacheController");
+        log.info("Inicio do clear all cache");
         cacheService.evictAllCache();
-        log.info("Clear all cache concluído::CacheController");
+        log.info("Clear all cache concluído");
         return ResponseEntity.ok("Todos os caches foram limpos com sucesso!");
     }
 }

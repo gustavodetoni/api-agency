@@ -1,5 +1,6 @@
 package com.gustavo.challenge.infrastructure.config;
 
+import com.gustavo.challenge.domain.exception.AlreadyExistsException;
 import com.gustavo.challenge.domain.exception.BusinessException;
 import com.gustavo.challenge.infrastructure.dto.ErrorResponse;
 import org.springframework.http.HttpStatus;
@@ -23,6 +24,18 @@ public class GlobalExceptionHandler {
                 ex.getStatus().value(),
                 LocalDateTime.now());
         return ResponseEntity.status(ex.getStatus())
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(error);
+    }
+
+    @ExceptionHandler(AlreadyExistsException.class)
+    public ResponseEntity<ErrorResponse> handleAlreadyExistsException(AlreadyExistsException ex) {
+        ErrorResponse error = new ErrorResponse(
+                "ALREADY_EXISTS",
+                ex.getMessage(),
+                HttpStatus.CONFLICT.value(),
+                LocalDateTime.now());
+        return ResponseEntity.status(HttpStatus.CONFLICT)
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(error);
     }

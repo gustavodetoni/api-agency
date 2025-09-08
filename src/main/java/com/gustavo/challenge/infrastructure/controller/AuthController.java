@@ -26,28 +26,28 @@ public class AuthController {
     @PostMapping("/register")
     @Operation(summary = "Registrar novo usuário", description = "Endpoint para registro de novos usuários no sistema")
     public ResponseEntity<String> register(@RequestBody RegisterRequest request) {
-        log.info("Inicio da criação do usuário::AuthController");
+        log.info("Inicio da criação do usuário");
         authService.register(request);
-        log.info("Usuário criado com sucesso::AuthController");
+        log.info("Usuário criado com sucesso");
         return ResponseEntity.ok("Usuário criado com sucesso");
     }
 
     @PostMapping("/login")
     @Operation(summary = "Realizar login", description = "Autentica o usuário e retorna tokens de acesso (JWT) e refresh para uso nas demais operações da API.")
     public ResponseEntity<AuthResponse> login(@RequestBody LoginRequest request) {
-        log.info("Inicio do login do usuário::AuthController");
+        log.info("Inicio do login do usuário");
         AuthResponse response = authService.login(request);
-        log.info("Login do usuário concluído::AuthController");
+        log.info("Login do usuário concluído");
         return ResponseEntity.ok(response);
     }
 
     @PostMapping("/refresh")
     @Operation(summary = "Renovar token de acesso", description = "Gera um novo token de acesso utilizando o refresh token válido, mantendo a sessão do usuário ativa.")
     public ResponseEntity<AuthResponse> refreshToken(@RequestBody RefreshTokenRequest request) {
-        log.info("Inicio do refresh token do usuário::AuthController");
+        log.info("Inicio do refresh token do usuário");
         String newAccessToken = authService.refreshToken(request.getRefreshToken());
         AuthResponse response = new AuthResponse(newAccessToken, request.getRefreshToken());
-        log.info("Refresh token do usuário concluído::AuthController");
+        log.info("Refresh token do usuário concluído");
         return ResponseEntity.ok(response);
     }
 }

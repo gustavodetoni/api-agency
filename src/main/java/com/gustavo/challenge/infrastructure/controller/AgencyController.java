@@ -38,9 +38,9 @@ public class AgencyController {
     @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "Cadastrar nova agência", description = "Endpoint para cadastro de uma nova agência bancária no sistema. Requer permissão de administrador.")
     public ResponseEntity<String> registerAgency(@RequestBody AgencyRequest request) {
-        log.info("Inicio da criação da agência::AgencyController");
+        log.info("Inicio da criação da agência");
         registerAgencyUseCase.execute(request);
-        log.info("Agência criada com sucesso::AgencyController");
+        log.info("Agência criada com sucesso");
         return ResponseEntity.ok("Agência cadastrada com sucesso!");
     }
 
@@ -52,10 +52,10 @@ public class AgencyController {
             @RequestParam BigDecimal posY,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size) {
-        log.info("Inicio da busca de agências::AgencyController");
+        log.info("Inicio da busca de agências");
         String cacheStatus = agencyService.getAgenciesCacheStatus();
         Page<DistanceResponse> result = calculateDistanceUseCase.execute(posX, posY, page, size);
-        log.info("Busca de agências concluída::AgencyController");
+        log.info("Busca de agências concluída");
 
         return ResponseEntity.ok()
                 .header("x-cache-status", cacheStatus)
