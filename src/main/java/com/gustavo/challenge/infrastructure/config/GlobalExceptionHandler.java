@@ -3,6 +3,7 @@ package com.gustavo.challenge.infrastructure.config;
 import com.gustavo.challenge.domain.exception.BusinessException;
 import com.gustavo.challenge.infrastructure.dto.ErrorResponse;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.AuthenticationException;
@@ -21,36 +22,44 @@ public class GlobalExceptionHandler {
                 ex.getMessage(),
                 ex.getStatus().value(),
                 LocalDateTime.now());
-        return ResponseEntity.status(ex.getStatus()).body(error);
+        return ResponseEntity.status(ex.getStatus())
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(error);
     }
 
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<ErrorResponse> handleAccessDenied(AccessDeniedException ex) {
         ErrorResponse error = new ErrorResponse(
                 "ACCESS_DENIED",
-                "Acesso negado.",
+                "Acesso negado. Você não tem permissão para acessar este recurso.",
                 HttpStatus.FORBIDDEN.value(),
                 LocalDateTime.now());
-        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(error);
+        return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(error);
     }
 
     @ExceptionHandler(AuthenticationException.class)
     public ResponseEntity<ErrorResponse> handleAuthentication(AuthenticationException ex) {
         ErrorResponse error = new ErrorResponse(
                 "AUTHENTICATION_FAILED",
-                "Falha na autenticação",
+                "Falha na autenticação. Verifique suas credenciais.",
                 HttpStatus.UNAUTHORIZED.value(),
                 LocalDateTime.now());
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(error);
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(error);
     }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleGeneral(Exception ex) {
         ErrorResponse error = new ErrorResponse(
                 "INTERNAL_SERVER_ERROR",
-                "Erro interno do servidor",
+                "Erro interno do servidor. Tente novamente mais tarde.",
                 HttpStatus.INTERNAL_SERVER_ERROR.value(),
                 LocalDateTime.now());
-        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(error);
     }
 }

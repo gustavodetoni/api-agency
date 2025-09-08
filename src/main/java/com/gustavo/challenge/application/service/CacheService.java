@@ -32,24 +32,25 @@ public class CacheService {
 
             if (cachedData != null && currentCount != null && currentCount < MAX_REQUESTS) {
                 redisTemplate.opsForValue().increment(counterKey);
-                log.debug("Cache hit para chave: {}, requisição: {}/{}", cacheKey, currentCount + 1, MAX_REQUESTS);
+                log.debug("Cache hit para chave: {}, requisição: {}/{}", cacheKey, currentCount + 1,
+                        MAX_REQUESTS + "::CacheService");
 
                 List<T> result = objectMapper.convertValue(cachedData,
                         objectMapper.getTypeFactory().constructCollectionType(List.class, clazz));
                 return result;
             }
 
-            log.info("Cache miss para chave: {}, buscando dados do banco", cacheKey);
+            log.info("Cache miss para chave: {}, buscando dados do banco", cacheKey + "::CacheService");
             List<T> freshData = dataSupplier.get();
 
             redisTemplate.opsForValue().set(dataKey, freshData, TTL_MINUTES, TimeUnit.MINUTES);
             redisTemplate.opsForValue().set(counterKey, 1, TTL_MINUTES, TimeUnit.MINUTES);
 
-            log.info("Dados cacheados com sucesso para chave: {}, total de itens: {}", cacheKey, freshData.size());
+            log.info("Dados cacheados com sucesso para chave: {}", cacheKey + "::CacheService");
             return freshData;
 
         } catch (Exception error) {
-            log.error("Erro no cache para chave: {}, buscando dados do banco", cacheKey, error);
+            log.error("Erro no cache para chave: {}, buscando dados do banco", cacheKey + "::CacheService", error);
             return dataSupplier.get();
         }
     }
@@ -61,12 +62,12 @@ public class CacheService {
         redisTemplate.delete(dataKey);
         redisTemplate.delete(counterKey);
 
-        log.info("Cache invalidado para chave: {}", cacheKey);
+        log.info("Cache invalidado para chave: {}", cacheKey + "::CacheService");
     }
 
     public void evictAllCache() {
         redisTemplate.getConnectionFactory().getConnection().serverCommands().flushAll();
-        log.info("Todos os caches foram invalidados");
+        log.info("Todos os caches foram invalidados::CacheService");
     }
 
     public String getCacheStatus(String cacheKey) {
@@ -89,7 +90,7 @@ public class CacheService {
 
             return "miss";
         } catch (Exception error) {
-            log.error("Erro ao obter status do cache para chave: {}", cacheKey, error);
+            log.error("Erro ao obter status do cache para chave: {}", cacheKey + "::CacheService", error);
             return "MISS";
         }
     }
