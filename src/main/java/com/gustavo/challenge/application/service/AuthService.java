@@ -5,10 +5,10 @@ import com.gustavo.challenge.domain.exception.AlreadyExistsException;
 import com.gustavo.challenge.domain.exception.NotFoundException;
 import com.gustavo.challenge.domain.model.User;
 import com.gustavo.challenge.domain.repository.UserRepository;
-import com.gustavo.challenge.infrastructure.dto.AuthResponse;
-import com.gustavo.challenge.infrastructure.dto.LoginRequest;
-import com.gustavo.challenge.infrastructure.dto.RegisterRequest;
-import com.gustavo.challenge.infrastructure.mapper.UserMapper;
+import com.gustavo.challenge.infrastructure.web.dto.request.LoginRequest;
+import com.gustavo.challenge.infrastructure.web.dto.request.RegisterRequest;
+import com.gustavo.challenge.infrastructure.web.dto.response.AuthResponse;
+import com.gustavo.challenge.infrastructure.web.mapper.UserMapper;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -26,24 +26,19 @@ public class AuthService {
     private final AuthenticationManager authenticationManager;
     private final UserMapper userMapper;
 
-    public void register(RegisterRequest request) {
-        if (userRepository.findByEmail(request.getEmail()).isPresent()) {
-            throw new AlreadyExistsException(request.getEmail());
-        }
+    public User register(RegisterRequest request) {
+        validateEmailNotExists(request.getEmail());
 
         User user = userMapper.toEntity(request, passwordEncoder.encode(request.getPassword()));
-        userRepository.save(user);
+        return userRepository.save(user);
     }
 
     public AuthResponse login(LoginRequest request) {
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword()));
-        var user = userRepository.findByEmail(request.getEmail())
-                .orElseThrow(() -> new NotFoundException(request.getEmail()));
-        var accessToken = jwtService.generateAccessToken(user.getEmail(), user.getRole());
-        var refreshToken = jwtService.generateRefreshToken(user.getEmail(), user.getRole());
-        var response = new AuthResponse(accessToken, refreshToken);
-        return response;
+
+        User user = getUserByEmail(request.getEmail());
+        return generateAuthResponse(user);
     }
 
     public String refreshToken(String token) {
@@ -51,9 +46,24 @@ public class AuthService {
             throw new InvalidTokenException("Invalid Refresh Token");
         }
 
-        String email = jwtService.extractEmailFromRefreshToken(token);
-        var user = userRepository.findByEmail(email)
+        User user = getUserByEmail(jwtService.extractEmailFromRefreshToken(token));
+        return jwtService.generateAccessToken(user.getEmail(), user.getRole());
+    }
+
+    private void validateEmailNotExists(String email) {
+        if (userRepository.findByEmail(email).isPresent()) {
+            throw new AlreadyExistsException(email);
+        }
+    }
+
+    private User getUserByEmail(String email) {
+        return userRepository.findByEmail(email)
                 .orElseThrow(() -> new NotFoundException(email));
-        return jwtService.generateAccessToken(email, user.getRole());
+    }
+
+    private AuthResponse generateAuthResponse(User user) {
+        var accessToken = jwtService.generateAccessToken(user.getEmail(), user.getRole());
+        var refreshToken = jwtService.generateRefreshToken(user.getEmail(), user.getRole());
+        return new AuthResponse(accessToken, refreshToken);
     }
 }

@@ -25,8 +25,8 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import com.gustavo.challenge.domain.exception.AlreadyExistsException;
 import com.gustavo.challenge.domain.model.Agency;
 import com.gustavo.challenge.domain.repository.AgencyRepository;
-import com.gustavo.challenge.infrastructure.dto.AgencyRequest;
-import com.gustavo.challenge.infrastructure.mapper.AgencyMapper;
+import com.gustavo.challenge.infrastructure.web.dto.request.AgencyRequest;
+import com.gustavo.challenge.infrastructure.web.mapper.AgencyMapper;
 
 @ExtendWith(MockitoExtension.class)
 @DisplayName("AgencyService Unit Tests")

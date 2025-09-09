@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.UUID;
 
 import com.gustavo.challenge.domain.model.Agency;
-import com.gustavo.challenge.infrastructure.dto.AgencyRequest;
+import com.gustavo.challenge.infrastructure.web.dto.request.AgencyRequest;
 
 public class AgencyTestDataFactory {
 

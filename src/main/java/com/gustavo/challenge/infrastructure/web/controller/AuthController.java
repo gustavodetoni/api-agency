@@ -1,10 +1,11 @@
-package com.gustavo.challenge.infrastructure.controller;
+package com.gustavo.challenge.infrastructure.web.controller;
 
 import com.gustavo.challenge.application.service.AuthService;
-import com.gustavo.challenge.infrastructure.dto.AuthResponse;
-import com.gustavo.challenge.infrastructure.dto.LoginRequest;
-import com.gustavo.challenge.infrastructure.dto.RefreshTokenRequest;
-import com.gustavo.challenge.infrastructure.dto.RegisterRequest;
+import com.gustavo.challenge.infrastructure.web.dto.*;
+import com.gustavo.challenge.infrastructure.web.dto.request.LoginRequest;
+import com.gustavo.challenge.infrastructure.web.dto.request.RefreshTokenRequest;
+import com.gustavo.challenge.infrastructure.web.dto.request.RegisterRequest;
+import com.gustavo.challenge.infrastructure.web.dto.response.AuthResponse;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;

@@ -1,10 +1,10 @@
-package com.gustavo.challenge.infrastructure.mapper;
+package com.gustavo.challenge.infrastructure.web.mapper;
 
 import org.springframework.stereotype.Component;
 
 import com.gustavo.challenge.domain.model.Agency;
-import com.gustavo.challenge.infrastructure.dto.AgencyRequest;
-import com.gustavo.challenge.infrastructure.dto.AgencyResponse;
+import com.gustavo.challenge.infrastructure.web.dto.request.AgencyRequest;
+import com.gustavo.challenge.infrastructure.web.dto.response.AgencyResponse;
 
 @Component
 public class AgencyMapper {

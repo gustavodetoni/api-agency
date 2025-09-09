@@ -1,7 +1,9 @@
 package com.gustavo.challenge.application.usecase;
 
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.doThrow;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.math.BigDecimal;
@@ -17,7 +19,10 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import com.gustavo.challenge.application.service.AgencyService;
 import com.gustavo.challenge.domain.exception.AlreadyExistsException;
-import com.gustavo.challenge.infrastructure.dto.AgencyRequest;
+import com.gustavo.challenge.domain.model.Agency;
+import com.gustavo.challenge.infrastructure.web.dto.request.AgencyRequest;
+import com.gustavo.challenge.infrastructure.web.dto.response.AgencyResponse;
+import com.gustavo.challenge.infrastructure.web.mapper.AgencyMapper;
 
 @ExtendWith(MockitoExtension.class)
 @DisplayName("RegisterAgencyUseCase Unit Tests")
@@ -26,10 +31,15 @@ class RegisterAgencyUseCaseTest {
     @Mock
     private AgencyService agencyService;
 
+    @Mock
+    private AgencyMapper agencyMapper;
+
     @InjectMocks
     private RegisterAgencyUseCase registerAgencyUseCase;
 
     private AgencyRequest agencyRequest;
+    private Agency agency;
+    private AgencyResponse agencyResponse;
 
     @BeforeEach
     void setUp() {
@@ -37,6 +47,18 @@ class RegisterAgencyUseCaseTest {
         agencyRequest.setName("Agência Teste");
         agencyRequest.setPosX(new BigDecimal("10.123456"));
         agencyRequest.setPosY(new BigDecimal("20.654321"));
+
+        agency = Agency.builder()
+                .name("Agência Teste")
+                .posX(new BigDecimal("10.123456"))
+                .posY(new BigDecimal("20.654321"))
+                .build();
+
+        agencyResponse = AgencyResponse.builder()
+                .name("Agência Teste")
+                .posX(new BigDecimal("10.123456"))
+                .posY(new BigDecimal("20.654321"))
+                .build();
     }
 
     @Nested
@@ -46,20 +68,25 @@ class RegisterAgencyUseCaseTest {
         @Test
         @DisplayName("Should execute agency registration successfully")
         void shouldExecuteAgencyRegistrationSuccessfully() {
-            registerAgencyUseCase.execute(agencyRequest);
+            when(agencyService.registerAgency(agencyRequest)).thenReturn(agency);
+            when(agencyMapper.toResponse(agency)).thenReturn(agencyResponse);
+
+            AgencyResponse result = registerAgencyUseCase.execute(agencyRequest);
 
             verify(agencyService).registerAgency(agencyRequest);
+            verify(agencyMapper).toResponse(agency);
+            assertThat(result).isEqualTo(agencyResponse);
         }
 
         @Test
         @DisplayName("Should propagate AlreadyExistsException from service")
         void shouldPropagateAlreadyExistsExceptionFromService() {
             doThrow(new AlreadyExistsException("Já existe uma agência com o nome " + agencyRequest.getName()))
-                .when(agencyService).registerAgency(agencyRequest);
+                    .when(agencyService).registerAgency(agencyRequest);
 
             assertThatThrownBy(() -> registerAgencyUseCase.execute(agencyRequest))
-                .isInstanceOf(AlreadyExistsException.class)
-                .hasMessage("Já existe uma agência com o nome " + agencyRequest.getName());
+                    .isInstanceOf(AlreadyExistsException.class)
+                    .hasMessage("Já existe uma agência com o nome " + agencyRequest.getName());
 
             verify(agencyService).registerAgency(agencyRequest);
         }
@@ -70,9 +97,26 @@ class RegisterAgencyUseCaseTest {
             agencyRequest.setPosX(new BigDecimal("-999999.999999"));
             agencyRequest.setPosY(new BigDecimal("-999999.999999"));
 
-            registerAgencyUseCase.execute(agencyRequest);
+            Agency updatedAgency = Agency.builder()
+                    .name("Agência Teste")
+                    .posX(new BigDecimal("-999999.999999"))
+                    .posY(new BigDecimal("-999999.999999"))
+                    .build();
+
+            AgencyResponse updatedResponse = AgencyResponse.builder()
+                    .name("Agência Teste")
+                    .posX(new BigDecimal("-999999.999999"))
+                    .posY(new BigDecimal("-999999.999999"))
+                    .build();
+
+            when(agencyService.registerAgency(agencyRequest)).thenReturn(updatedAgency);
+            when(agencyMapper.toResponse(updatedAgency)).thenReturn(updatedResponse);
+
+            AgencyResponse result = registerAgencyUseCase.execute(agencyRequest);
 
             verify(agencyService).registerAgency(agencyRequest);
+            verify(agencyMapper).toResponse(updatedAgency);
+            assertThat(result).isEqualTo(updatedResponse);
         }
 
         @Test
@@ -81,9 +125,26 @@ class RegisterAgencyUseCaseTest {
             agencyRequest.setPosX(new BigDecimal("999999.999999"));
             agencyRequest.setPosY(new BigDecimal("999999.999999"));
 
-            registerAgencyUseCase.execute(agencyRequest);
+            Agency updatedAgency = Agency.builder()
+                    .name("Agência Teste")
+                    .posX(new BigDecimal("999999.999999"))
+                    .posY(new BigDecimal("999999.999999"))
+                    .build();
+
+            AgencyResponse updatedResponse = AgencyResponse.builder()
+                    .name("Agência Teste")
+                    .posX(new BigDecimal("999999.999999"))
+                    .posY(new BigDecimal("999999.999999"))
+                    .build();
+
+            when(agencyService.registerAgency(agencyRequest)).thenReturn(updatedAgency);
+            when(agencyMapper.toResponse(updatedAgency)).thenReturn(updatedResponse);
+
+            AgencyResponse result = registerAgencyUseCase.execute(agencyRequest);
 
             verify(agencyService).registerAgency(agencyRequest);
+            verify(agencyMapper).toResponse(updatedAgency);
+            assertThat(result).isEqualTo(updatedResponse);
         }
 
         @Test
@@ -92,9 +153,26 @@ class RegisterAgencyUseCaseTest {
             agencyRequest.setPosX(BigDecimal.ZERO);
             agencyRequest.setPosY(BigDecimal.ZERO);
 
-            registerAgencyUseCase.execute(agencyRequest);
+            Agency updatedAgency = Agency.builder()
+                    .name("Agência Teste")
+                    .posX(BigDecimal.ZERO)
+                    .posY(BigDecimal.ZERO)
+                    .build();
+
+            AgencyResponse updatedResponse = AgencyResponse.builder()
+                    .name("Agência Teste")
+                    .posX(BigDecimal.ZERO)
+                    .posY(BigDecimal.ZERO)
+                    .build();
+
+            when(agencyService.registerAgency(agencyRequest)).thenReturn(updatedAgency);
+            when(agencyMapper.toResponse(updatedAgency)).thenReturn(updatedResponse);
+
+            AgencyResponse result = registerAgencyUseCase.execute(agencyRequest);
 
             verify(agencyService).registerAgency(agencyRequest);
+            verify(agencyMapper).toResponse(updatedAgency);
+            assertThat(result).isEqualTo(updatedResponse);
         }
     }
 }

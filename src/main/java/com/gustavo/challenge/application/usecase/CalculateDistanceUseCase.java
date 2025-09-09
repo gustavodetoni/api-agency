@@ -2,60 +2,50 @@ package com.gustavo.challenge.application.usecase;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.util.Comparator;
 import java.util.List;
-import java.util.stream.Collectors;
 
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Component;
 
 import com.gustavo.challenge.application.service.AgencyService;
+import com.gustavo.challenge.application.shared.Paginator;
+import com.gustavo.challenge.application.shared.UseCase;
 import com.gustavo.challenge.domain.model.Agency;
-import com.gustavo.challenge.infrastructure.dto.DistanceResponse;
+import com.gustavo.challenge.infrastructure.web.dto.request.DistanceRequest;
+import com.gustavo.challenge.infrastructure.web.dto.response.DistanceResponse;
 
 import lombok.RequiredArgsConstructor;
 
 @Component
 @RequiredArgsConstructor
-public class CalculateDistanceUseCase {
+public class CalculateDistanceUseCase
+        implements UseCase<DistanceRequest, Paginator.PageResult<DistanceResponse>> {
 
     private final AgencyService agencyService;
 
-    public Page<DistanceResponse> execute(BigDecimal userX, BigDecimal userY, int page, int size) {
-        List<Agency> agencies = agencyService.getAllAgencies();
-
-        List<DistanceResponse> distanceResponses = agencies.stream()
-                .map(agency -> {
-                    BigDecimal distance = calculateEuclideanDistance(userX, userY, agency.getPosX(), agency.getPosY());
-                    return new DistanceResponse(agency.getName(), distance);
-                })
-                .sorted((a, b) -> a.getDistance().compareTo(b.getDistance()))
-                .collect(Collectors.toList());
-
-        Pageable pageable = PageRequest.of(page, size);
-        int start = (int) pageable.getOffset();
-        int end = Math.min((start + pageable.getPageSize()), distanceResponses.size());
-
-        List<DistanceResponse> pageContent = distanceResponses.subList(start, end);
-
-        var response = new PageImpl<>(pageContent, pageable, distanceResponses.size());
-
-        return response;
+    @Override
+    public Paginator.PageResult<DistanceResponse> execute(DistanceRequest request) {
+        return calculateAndPaginate(request);
     }
 
-    private BigDecimal calculateEuclideanDistance(BigDecimal x1, BigDecimal y1, BigDecimal x2, BigDecimal y2) {
-        BigDecimal deltaX = x1.subtract(x2);
-        BigDecimal deltaY = y1.subtract(y2);
+    private Paginator.PageResult<DistanceResponse> calculateAndPaginate(DistanceRequest req) {
+        List<DistanceResponse> sortedDistances = agencyService.getAllAgencies().stream()
+                .map(agency -> toDistanceResponse(req.getUserX(), req.getUserY(), agency))
+                .sorted(Comparator.comparing(DistanceResponse::getDistance))
+                .toList();
 
-        BigDecimal deltaXSquared = deltaX.multiply(deltaX);
-        BigDecimal deltaYSquared = deltaY.multiply(deltaY);
+        return Paginator.paginate(sortedDistances, req.getPage(), req.getSize());
+    }
 
-        BigDecimal sum = deltaXSquared.add(deltaYSquared);
+    private DistanceResponse toDistanceResponse(BigDecimal userX, BigDecimal userY, Agency agency) {
+        BigDecimal distance = euclidean(userX, userY, agency.getPosX(), agency.getPosY());
+        return new DistanceResponse(agency.getName(), distance);
+    }
 
-        var response = BigDecimal.valueOf(Math.sqrt(sum.doubleValue())).setScale(6, RoundingMode.HALF_UP);
-
-        return response;
+    private BigDecimal euclidean(BigDecimal x1, BigDecimal y1, BigDecimal x2, BigDecimal y2) {
+        BigDecimal dx = x1.subtract(x2);
+        BigDecimal dy = y1.subtract(y2);
+        BigDecimal sum = dx.pow(2).add(dy.pow(2));
+        return BigDecimal.valueOf(Math.sqrt(sum.doubleValue())).setScale(6, RoundingMode.HALF_UP);
     }
 }

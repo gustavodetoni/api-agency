@@ -1,4 +1,4 @@
-package com.gustavo.challenge.infrastructure.config;
+package com.gustavo.challenge.infrastructure.security;
 
 import com.gustavo.challenge.application.service.JwtService;
 import com.gustavo.challenge.domain.model.Role;

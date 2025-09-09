@@ -1,4 +1,4 @@
-package com.gustavo.challenge.infrastructure.controller;
+package com.gustavo.challenge.infrastructure.web.controller;
 
 import com.gustavo.challenge.application.service.CacheService;
 

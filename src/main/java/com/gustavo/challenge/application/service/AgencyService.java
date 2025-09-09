@@ -7,8 +7,8 @@ import org.springframework.stereotype.Service;
 import com.gustavo.challenge.domain.exception.AlreadyExistsException;
 import com.gustavo.challenge.domain.model.Agency;
 import com.gustavo.challenge.domain.repository.AgencyRepository;
-import com.gustavo.challenge.infrastructure.dto.AgencyRequest;
-import com.gustavo.challenge.infrastructure.mapper.AgencyMapper;
+import com.gustavo.challenge.infrastructure.web.dto.request.AgencyRequest;
+import com.gustavo.challenge.infrastructure.web.mapper.AgencyMapper;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -21,16 +21,26 @@ public class AgencyService {
     private final AgencyRepository agencyRepository;
     private final CacheService cacheService;
     private final AgencyMapper agencyMapper;
+
     private static final String AGENCIES_CACHE_KEY = "agencies:all";
 
     public List<Agency> getAllAgencies() {
         return cacheService.getDataWithRequestControl(
                 AGENCIES_CACHE_KEY,
-                () -> {
-                    log.info("Buscando todas as agências do banco de dados");
-                    return agencyRepository.findAll();
-                },
+                this::loadAgenciesFromDatabase,
                 Agency.class);
+    }
+
+    public Agency registerAgency(AgencyRequest request) {
+        validateDuplicateName(request.getName());
+
+        Agency agency = agencyMapper.toEntity(request);
+        agencyRepository.save(agency);
+
+        invalidateAgenciesCache();
+        log.info("Nova agência cadastrada: {} - Cache invalidado", agency.getName());
+
+        return agency;
     }
 
     public void invalidateAgenciesCache() {
@@ -41,16 +51,15 @@ public class AgencyService {
         return cacheService.getCacheStatus(AGENCIES_CACHE_KEY);
     }
 
-    public void registerAgency(AgencyRequest request) {
-        if (agencyRepository.existsByName(request.getName())) {
-            log.warn("Tentativa de cadastro de agência com nome duplicado: {}", request.getName());
-            throw new AlreadyExistsException("Já existe uma agência com o nome " + request.getName());
+    private List<Agency> loadAgenciesFromDatabase() {
+        log.info("Buscando todas as agências do banco de dados");
+        return agencyRepository.findAll();
+    }
+
+    private void validateDuplicateName(String name) {
+        if (agencyRepository.existsByName(name)) {
+            log.warn("Tentativa de cadastro de agência com nome duplicado: {}", name);
+            throw new AlreadyExistsException("Já existe uma agência com o nome " + name);
         }
-
-        Agency agency = agencyMapper.toEntity(request);
-        agencyRepository.save(agency);
-        invalidateAgenciesCache();
-
-        log.info("Nova agência cadastrada: {} - Cache invalidado", agency.getName());
     }
 }

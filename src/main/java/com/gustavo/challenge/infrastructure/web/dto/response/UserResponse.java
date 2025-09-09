@@ -1,8 +1,9 @@
-package com.gustavo.challenge.infrastructure.dto;
+package com.gustavo.challenge.infrastructure.web.dto.response;
 
-import java.math.BigDecimal;
 import java.time.ZonedDateTime;
 import java.util.UUID;
+
+import com.gustavo.challenge.domain.model.Role;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -13,11 +14,11 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class AgencyResponse {
+public class UserResponse {
     private UUID id;
     private String name;
-    private BigDecimal posX;
-    private BigDecimal posY;
+    private String email;
+    private Role role;
     private ZonedDateTime createdAt;
     private ZonedDateTime updatedAt;
 }

@@ -1,4 +1,4 @@
-package com.gustavo.challenge.infrastructure.dto;
+package com.gustavo.challenge.infrastructure.web.dto.request;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -7,7 +7,6 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class AuthResponse {
-    private String accessToken;
+public class RefreshTokenRequest {
     private String refreshToken;
 }

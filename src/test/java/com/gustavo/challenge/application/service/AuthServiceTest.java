@@ -6,10 +6,10 @@ import com.gustavo.challenge.domain.exception.NotFoundException;
 import com.gustavo.challenge.domain.model.User;
 import com.gustavo.challenge.domain.repository.UserRepository;
 import com.gustavo.challenge.factory.TestDataFactory;
-import com.gustavo.challenge.infrastructure.dto.AuthResponse;
-import com.gustavo.challenge.infrastructure.dto.LoginRequest;
-import com.gustavo.challenge.infrastructure.dto.RegisterRequest;
-import com.gustavo.challenge.infrastructure.mapper.UserMapper;
+import com.gustavo.challenge.infrastructure.web.dto.request.LoginRequest;
+import com.gustavo.challenge.infrastructure.web.dto.request.RegisterRequest;
+import com.gustavo.challenge.infrastructure.web.dto.response.AuthResponse;
+import com.gustavo.challenge.infrastructure.web.mapper.UserMapper;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;

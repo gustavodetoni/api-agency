@@ -1,8 +1,10 @@
-package com.gustavo.challenge.infrastructure.controller;
+package com.gustavo.challenge.infrastructure.web.controller;
 
 import java.math.BigDecimal;
 
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,8 +17,9 @@ import org.springframework.web.bind.annotation.RestController;
 import com.gustavo.challenge.application.service.AgencyService;
 import com.gustavo.challenge.application.usecase.CalculateDistanceUseCase;
 import com.gustavo.challenge.application.usecase.RegisterAgencyUseCase;
-import com.gustavo.challenge.infrastructure.dto.AgencyRequest;
-import com.gustavo.challenge.infrastructure.dto.DistanceResponse;
+import com.gustavo.challenge.infrastructure.web.dto.request.AgencyRequest;
+import com.gustavo.challenge.infrastructure.web.dto.request.DistanceRequest;
+import com.gustavo.challenge.infrastructure.web.dto.response.DistanceResponse;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -53,12 +56,20 @@ public class AgencyController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size) {
         log.info("Inicio da busca de agências");
+
         String cacheStatus = agencyService.getAgenciesCacheStatus();
-        Page<DistanceResponse> result = calculateDistanceUseCase.execute(posX, posY, page, size);
+        var request = new DistanceRequest(posX, posY, page, size);
+        var result = calculateDistanceUseCase.execute(request);
+
+        Page<DistanceResponse> springPage = new PageImpl<>(
+                result.content(),
+                PageRequest.of(result.page(), result.size()),
+                result.totalElements());
+
         log.info("Busca de agências concluída");
 
         return ResponseEntity.ok()
                 .header("x-cache-status", cacheStatus)
-                .body(result);
+                .body(springPage);
     }
 }

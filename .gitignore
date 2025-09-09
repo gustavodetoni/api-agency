@@ -33,4 +33,8 @@ build/
 .vscode/
 .trae/
 
+# Application properties
 src/main/resources/application.properties
+
+# Logs
+logs/application.log

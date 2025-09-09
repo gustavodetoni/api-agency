@@ -1,4 +1,4 @@
-package com.gustavo.challenge.infrastructure.dto;
+package com.gustavo.challenge.infrastructure.web.dto.request;
 
 import java.math.BigDecimal;
 

@@ -1,11 +1,11 @@
-package com.gustavo.challenge.infrastructure.mapper;
+package com.gustavo.challenge.infrastructure.web.mapper;
 
 import org.springframework.stereotype.Component;
 
 import com.gustavo.challenge.domain.model.Role;
 import com.gustavo.challenge.domain.model.User;
-import com.gustavo.challenge.infrastructure.dto.RegisterRequest;
-import com.gustavo.challenge.infrastructure.dto.UserResponse;
+import com.gustavo.challenge.infrastructure.web.dto.request.RegisterRequest;
+import com.gustavo.challenge.infrastructure.web.dto.response.UserResponse;
 
 @Component
 public class UserMapper {

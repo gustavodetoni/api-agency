@@ -2,8 +2,8 @@ package com.gustavo.challenge.factory;
 
 import com.gustavo.challenge.domain.model.Role;
 import com.gustavo.challenge.domain.model.User;
-import com.gustavo.challenge.infrastructure.dto.LoginRequest;
-import com.gustavo.challenge.infrastructure.dto.RegisterRequest;
+import com.gustavo.challenge.infrastructure.web.dto.request.LoginRequest;
+import com.gustavo.challenge.infrastructure.web.dto.request.RegisterRequest;
 
 import java.time.ZonedDateTime;
 import java.util.UUID;

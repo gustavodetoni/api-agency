@@ -25,24 +25,12 @@ public class JwtService {
     @Value("${jwt.expiration.refresh}")
     private long refreshTokenExpiration;
 
-    public String generateAccessToken(String email, Role role) {
-        Algorithm algorithm = Algorithm.HMAC256(accessSecret);
-        return JWT.create()
-                .withSubject(email)
-                .withClaim("role", role.name())
-                .withIssuedAt(new Date(System.currentTimeMillis()))
-                .withExpiresAt(new Date(System.currentTimeMillis() + accessTokenExpiration))
-                .sign(algorithm);
+    public boolean isAccessTokenValid(String token) {
+        return isValid(token, accessSecret);
     }
 
-    public String generateRefreshToken(String email, Role role) {
-        Algorithm algorithm = Algorithm.HMAC256(refreshSecret);
-        return JWT.create()
-                .withSubject(email)
-                .withClaim("role", role.name())
-                .withIssuedAt(new Date(System.currentTimeMillis()))
-                .withExpiresAt(new Date(System.currentTimeMillis() + refreshTokenExpiration))
-                .sign(algorithm);
+    public boolean isRefreshTokenValid(String token) {
+        return isValid(token, refreshSecret);
     }
 
     public Role extractRoleFromAccessToken(String token) {
@@ -64,14 +52,6 @@ public class JwtService {
         return decodedJWT != null ? decodedJWT.getSubject() : null;
     }
 
-    public boolean isAccessTokenValid(String token) {
-        return isValid(token, accessSecret);
-    }
-
-    public boolean isRefreshTokenValid(String token) {
-        return isValid(token, refreshSecret);
-    }
-
     private boolean isValid(String token, String secret) {
         try {
             Algorithm algorithm = Algorithm.HMAC256(secret);
@@ -80,6 +60,26 @@ public class JwtService {
         } catch (JWTVerificationException e) {
             return false;
         }
+    }
+
+    public String generateAccessToken(String email, Role role) {
+        Algorithm algorithm = Algorithm.HMAC256(accessSecret);
+        return JWT.create()
+                .withSubject(email)
+                .withClaim("role", role.name())
+                .withIssuedAt(new Date(System.currentTimeMillis()))
+                .withExpiresAt(new Date(System.currentTimeMillis() + accessTokenExpiration))
+                .sign(algorithm);
+    }
+
+    public String generateRefreshToken(String email, Role role) {
+        Algorithm algorithm = Algorithm.HMAC256(refreshSecret);
+        return JWT.create()
+                .withSubject(email)
+                .withClaim("role", role.name())
+                .withIssuedAt(new Date(System.currentTimeMillis()))
+                .withExpiresAt(new Date(System.currentTimeMillis() + refreshTokenExpiration))
+                .sign(algorithm);
     }
 
     private DecodedJWT decodeToken(String token, String secret) {

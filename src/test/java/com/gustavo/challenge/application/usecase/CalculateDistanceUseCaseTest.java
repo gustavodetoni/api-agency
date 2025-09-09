@@ -21,9 +21,10 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 
 import com.gustavo.challenge.application.service.AgencyService;
+import com.gustavo.challenge.application.shared.Paginator;
 import com.gustavo.challenge.domain.model.Agency;
-import com.gustavo.challenge.infrastructure.dto.DistanceResponse;
-import com.gustavo.challenge.infrastructure.utils.Paginator;
+import com.gustavo.challenge.infrastructure.web.dto.request.DistanceRequest;
+import com.gustavo.challenge.infrastructure.web.dto.response.DistanceResponse;
 
 @ExtendWith(MockitoExtension.class)
 @DisplayName("CalculateDistanceUseCase Unit Tests")
@@ -63,7 +64,8 @@ class CalculateDistanceUseCaseTest {
     }
 
     private Page<DistanceResponse> executeCalculateDistance(BigDecimal userX, BigDecimal userY, int page, int size) {
-        Paginator.PageResult<DistanceResponse> resultPage = calculateDistanceUseCase.execute(userX, userY, page, size);
+        var request = new DistanceRequest(userX, userY, page, size);
+        Paginator.PageResult<DistanceResponse> resultPage = calculateDistanceUseCase.execute(request);
         return new PageImpl<>(
                 resultPage.content(),
                 PageRequest.of(resultPage.page(), resultPage.size()),
