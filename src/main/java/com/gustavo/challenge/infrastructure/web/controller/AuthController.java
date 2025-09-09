@@ -1,7 +1,6 @@
 package com.gustavo.challenge.infrastructure.web.controller;
 
 import com.gustavo.challenge.application.service.AuthService;
-import com.gustavo.challenge.infrastructure.web.dto.*;
 import com.gustavo.challenge.infrastructure.web.dto.request.LoginRequest;
 import com.gustavo.challenge.infrastructure.web.dto.request.RefreshTokenRequest;
 import com.gustavo.challenge.infrastructure.web.dto.request.RegisterRequest;
