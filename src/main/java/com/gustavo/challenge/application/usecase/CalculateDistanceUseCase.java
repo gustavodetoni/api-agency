@@ -7,37 +7,65 @@ import java.util.List;
 
 import org.springframework.stereotype.Component;
 
-import com.gustavo.challenge.application.service.AgencyService;
-import com.gustavo.challenge.application.shared.Paginator;
+import com.gustavo.challenge.application.port.out.AgencyRepositoryPort;
+import com.gustavo.challenge.application.port.shared.CachePort;
 import com.gustavo.challenge.application.shared.UseCase;
 import com.gustavo.challenge.domain.model.Agency;
 import com.gustavo.challenge.infrastructure.web.dto.request.DistanceRequest;
+import com.gustavo.challenge.infrastructure.web.dto.response.DistancePageResponse;
 import com.gustavo.challenge.infrastructure.web.dto.response.DistanceResponse;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 @Component
 @RequiredArgsConstructor
-public class CalculateDistanceUseCase
-        implements UseCase<DistanceRequest, Paginator.PageResult<DistanceResponse>> {
+@Slf4j
+public class CalculateDistanceUseCase implements UseCase<DistanceRequest, DistancePageResponse> {
 
-    private final AgencyService agencyService;
+    private final AgencyRepositoryPort agencyRepositoryPort;
+    private final CachePort cachePort;
+
+    private static final String AGENCIES_CACHE_KEY = "agencies:all";
 
     @Override
-    public Paginator.PageResult<DistanceResponse> execute(DistanceRequest request) {
-        return calculateAndPaginate(request);
-    }
+    public DistancePageResponse execute(DistanceRequest request) {
+        log.info("Iniciando cálculo de distâncias para posição: ({}, {})", request.getUserX(), request.getUserY());
 
-    private Paginator.PageResult<DistanceResponse> calculateAndPaginate(DistanceRequest req) {
-        List<DistanceResponse> sortedDistances = agencyService.getAllAgencies().stream()
-                .map(agency -> toDistanceResponse(req.getUserX(), req.getUserY(), agency))
+        List<Agency> agencies = cachePort.getDataWithRequestControl(
+                AGENCIES_CACHE_KEY,
+                this::loadAgenciesFromDatabase,
+                Agency.class);
+
+        String cacheStatus = cachePort.getCacheStatus(AGENCIES_CACHE_KEY);
+
+        List<DistanceResponse> distances = agencies.stream()
+                .map(agency -> calculateDistanceToAgency(agency, request.getUserX(), request.getUserY()))
                 .sorted(Comparator.comparing(DistanceResponse::getDistance))
                 .toList();
 
-        return Paginator.paginate(sortedDistances, req.getPage(), req.getSize());
+        int totalElements = distances.size();
+        int startIndex = request.getPage() * request.getSize();
+        int endIndex = Math.min(startIndex + request.getSize(), totalElements);
+
+        List<DistanceResponse> pageContent = distances.subList(startIndex, endIndex);
+
+        log.info("Cálculo de distâncias concluído. {} agências processadas", agencies.size());
+
+        return new DistancePageResponse(
+                pageContent,
+                request.getPage(),
+                request.getSize(),
+                totalElements,
+                cacheStatus);
     }
 
-    private DistanceResponse toDistanceResponse(BigDecimal userX, BigDecimal userY, Agency agency) {
+    private List<Agency> loadAgenciesFromDatabase() {
+        log.info("Buscando todas as agências do banco de dados");
+        return agencyRepositoryPort.findAll();
+    }
+
+    private DistanceResponse calculateDistanceToAgency(Agency agency, BigDecimal userX, BigDecimal userY) {
         BigDecimal distance = euclidean(userX, userY, agency.getPosX(), agency.getPosY());
         return new DistanceResponse(agency.getName(), distance);
     }

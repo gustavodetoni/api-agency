@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.gustavo.challenge.application.service.AgencyService;
 import com.gustavo.challenge.application.usecase.CalculateDistanceUseCase;
 import com.gustavo.challenge.application.usecase.RegisterAgencyUseCase;
 import com.gustavo.challenge.infrastructure.web.dto.request.AgencyRequest;
@@ -33,7 +32,6 @@ import lombok.extern.slf4j.Slf4j;
 @Tag(name = "Agências", description = "Operações relacionadas ao gerenciamento de agências bancárias")
 public class AgencyController {
 
-    private final AgencyService agencyService;
     private final RegisterAgencyUseCase registerAgencyUseCase;
     private final CalculateDistanceUseCase calculateDistanceUseCase;
 
@@ -57,7 +55,6 @@ public class AgencyController {
             @RequestParam(defaultValue = "20") int size) {
         log.info("Inicio da busca de agências");
 
-        String cacheStatus = agencyService.getAgenciesCacheStatus();
         var request = new DistanceRequest(posX, posY, page, size);
         var result = calculateDistanceUseCase.execute(request);
 
@@ -69,7 +66,7 @@ public class AgencyController {
         log.info("Busca de agências concluída");
 
         return ResponseEntity.ok()
-                .header("x-cache-status", cacheStatus)
+                .header("x-cache-status", result.cacheStatus())
                 .body(springPage);
     }
 }

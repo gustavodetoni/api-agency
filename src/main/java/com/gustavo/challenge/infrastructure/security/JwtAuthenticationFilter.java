@@ -1,13 +1,9 @@
 package com.gustavo.challenge.infrastructure.security;
 
-import com.gustavo.challenge.application.service.JwtService;
-import com.gustavo.challenge.domain.model.Role;
+import java.io.IOException;
+import java.util.Collection;
+import java.util.List;
 
-import jakarta.servlet.FilterChain;
-import jakarta.servlet.ServletException;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationContext;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -18,15 +14,20 @@ import org.springframework.security.web.authentication.WebAuthenticationDetailsS
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-import java.io.IOException;
-import java.util.Collection;
-import java.util.List;
+import com.gustavo.challenge.application.port.shared.TokenGeneratorPort;
+import com.gustavo.challenge.domain.model.Role;
+
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
 
 @Component
 @RequiredArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
-    private final JwtService jwtService;
+    private final TokenGeneratorPort tokenGeneratorPort;
     private final ApplicationContext applicationContext;
 
     @Override
@@ -42,7 +43,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
 
         jwt = authHeader.substring(7);
-        userEmail = jwtService.extractEmailFromAccessToken(jwt);
+        userEmail = tokenGeneratorPort.extractEmailFromAccessToken(jwt);
 
         if (userEmail == null) {
             filterChain.doFilter(request, response);
@@ -56,12 +57,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         UserDetailsService userDetailsService = applicationContext.getBean(UserDetailsService.class);
         UserDetails userDetails = userDetailsService.loadUserByUsername(userEmail);
-        if (!jwtService.isAccessTokenValid(jwt)) {
+        if (!tokenGeneratorPort.isAccessTokenValid(jwt)) {
             filterChain.doFilter(request, response);
             return;
         }
 
-        Role userRole = jwtService.extractRoleFromAccessToken(jwt);
+        Role userRole = tokenGeneratorPort.extractRoleFromAccessToken(jwt);
         Collection<SimpleGrantedAuthority> authorities = List.of(new SimpleGrantedAuthority("ROLE_" + userRole.name()));
 
         UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(

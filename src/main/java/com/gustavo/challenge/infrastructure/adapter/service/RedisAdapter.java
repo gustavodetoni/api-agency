@@ -1,9 +1,9 @@
-package com.gustavo.challenge.application.service;
+package com.gustavo.challenge.infrastructure.adapter.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.gustavo.challenge.application.port.shared.CachePort;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
@@ -15,7 +15,7 @@ import java.util.function.Supplier;
 @Service
 @RequiredArgsConstructor
 @Slf4j
-public class CacheService {
+public class RedisAdapter implements CachePort {
 
     private final RedisTemplate<String, Object> redisTemplate;
     private final ObjectMapper objectMapper;
@@ -29,6 +29,7 @@ public class CacheService {
     private static final String COUNTER_SUFFIX = ":counter";
     private static final String DATA_SUFFIX = ":data";
 
+    @Override
     public <T> List<T> getDataWithRequestControl(String cacheKey, Supplier<List<T>> dataSupplier, Class<T> clazz) {
         CacheKey key = new CacheKey(cacheKey);
 
@@ -51,39 +52,41 @@ public class CacheService {
             redisTemplate.opsForValue().set(key.data(), freshData, ttlMinutes, TimeUnit.MINUTES);
             redisTemplate.opsForValue().set(key.counter(), 1, ttlMinutes, TimeUnit.MINUTES);
 
+            log.info("Cache atualizado [{}] - {} registros carregados", cacheKey, freshData.size());
             return freshData;
-
         } catch (Exception error) {
-            log.error("Erro no cache [{}] - fallback para banco", cacheKey, error);
+            log.error("Erro no cache [{}]: {}", cacheKey, error.getMessage());
             return dataSupplier.get();
         }
     }
 
+    @Override
     public void evictCache(String cacheKey) {
         CacheKey key = new CacheKey(cacheKey);
-        redisTemplate.delete(List.of(key.data(), key.counter()));
-        log.info("Cache invalidado [{}]", cacheKey);
+        redisTemplate.delete(key.data());
+        redisTemplate.delete(key.counter());
     }
 
+    @Override
     public void evictAllCache() {
         redisTemplate.getConnectionFactory().getConnection().serverCommands().flushAll();
-        log.warn("Todos os caches foram invalidados!");
     }
 
+    @Override
     public String getCacheStatus(String cacheKey) {
         CacheKey key = new CacheKey(cacheKey);
-
         try {
-            boolean dataExists = Boolean.TRUE.equals(redisTemplate.hasKey(key.data()));
-            Integer counter = objectMapper.convertValue(
+            Object cachedData = redisTemplate.opsForValue().get(key.data());
+            Integer currentCount = objectMapper.convertValue(
                     redisTemplate.opsForValue().get(key.counter()), Integer.class);
 
-            if (!dataExists)
-                return "miss";
-            return (counter != null && counter < maxRequests) ? "hit" : "miss";
+            if (cachedData != null && currentCount != null && currentCount < maxRequests) {
+                return "hit";
+            }
 
+            return "miss";
         } catch (Exception error) {
-            log.error("Erro ao obter status do cache [{}]", cacheKey, error);
+            log.error("Erro ao verificar status do cache [{}]: {}", cacheKey, error.getMessage());
             return "miss";
         }
     }

@@ -1,6 +1,6 @@
 package com.gustavo.challenge.infrastructure.web.controller;
 
-import com.gustavo.challenge.application.service.CacheService;
+import com.gustavo.challenge.application.port.shared.CachePort;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -17,13 +17,13 @@ import org.springframework.web.bind.annotation.*;
 @Tag(name = "Cache", description = "Operações de gerenciamento do sistema de cache Redis")
 public class CacheController {
 
-    private final CacheService cacheService;
+    private final CachePort cachePort;
 
     @DeleteMapping("/clear-all")
     @Operation(summary = "Limpar todo o cache", description = "Remove todos os dados armazenados no cache Redis.")
     public ResponseEntity<String> clearAllCache() {
         log.info("Inicio do clear all cache");
-        cacheService.evictAllCache();
+        cachePort.evictAllCache();
         log.info("Clear all cache concluído");
         return ResponseEntity.ok("Todos os caches foram limpos com sucesso!");
     }
