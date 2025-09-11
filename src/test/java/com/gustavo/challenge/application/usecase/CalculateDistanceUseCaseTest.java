@@ -61,7 +61,7 @@ class CalculateDistanceUseCaseTest {
                 @Test
                 @DisplayName("Deve calcular distâncias euclidianas corretas")
                 void shouldCalculateCorrectEuclideanDistances() {
-                        doReturn(agencies).when(cachePort).getDataWithRequestControl(
+                        doReturn(agencies).when(cachePort).findAllWithCache(
                                         eq(AGENCIES_CACHE_KEY), any(), eq(Agency.class));
                         when(cachePort.getCacheStatus(AGENCIES_CACHE_KEY)).thenReturn("HIT");
 
@@ -96,7 +96,7 @@ class CalculateDistanceUseCaseTest {
                 @Test
                 @DisplayName("Deve calcular distâncias de posição diferente do usuário")
                 void shouldCalculateDistancesFromDifferentUserPosition() {
-                        doReturn(agencies).when(cachePort).getDataWithRequestControl(
+                        doReturn(agencies).when(cachePort).findAllWithCache(
                                         eq(AGENCIES_CACHE_KEY), any(), eq(Agency.class));
                         when(cachePort.getCacheStatus(AGENCIES_CACHE_KEY)).thenReturn("HIT");
 
@@ -124,7 +124,7 @@ class CalculateDistanceUseCaseTest {
                                                         .posY(new BigDecimal("4.000000"))
                                                         .build());
 
-                        doReturn(negativeAgencies).when(cachePort).getDataWithRequestControl(
+                        doReturn(negativeAgencies).when(cachePort).findAllWithCache(
                                         eq(AGENCIES_CACHE_KEY), any(), eq(Agency.class));
                         when(cachePort.getCacheStatus(AGENCIES_CACHE_KEY)).thenReturn("HIT");
 
@@ -150,7 +150,7 @@ class CalculateDistanceUseCaseTest {
                                                         .posY(new BigDecimal("2.654321"))
                                                         .build());
 
-                        doReturn(precisionAgencies).when(cachePort).getDataWithRequestControl(
+                        doReturn(precisionAgencies).when(cachePort).findAllWithCache(
                                         eq(AGENCIES_CACHE_KEY), any(), eq(Agency.class));
                         when(cachePort.getCacheStatus(AGENCIES_CACHE_KEY)).thenReturn("HIT");
 
@@ -173,7 +173,7 @@ class CalculateDistanceUseCaseTest {
                 @Test
                 @DisplayName("Deve ordenar agências por distância crescente")
                 void shouldSortAgenciesByDistanceAscending() {
-                        doReturn(agencies).when(cachePort).getDataWithRequestControl(
+                        doReturn(agencies).when(cachePort).findAllWithCache(
                                         eq(AGENCIES_CACHE_KEY), any(), eq(Agency.class));
                         when(cachePort.getCacheStatus(AGENCIES_CACHE_KEY)).thenReturn("HIT");
 
@@ -204,7 +204,7 @@ class CalculateDistanceUseCaseTest {
                                                         .posY(new BigDecimal("-4.000000"))
                                                         .build());
 
-                        doReturn(equalDistanceAgencies).when(cachePort).getDataWithRequestControl(
+                        doReturn(equalDistanceAgencies).when(cachePort).findAllWithCache(
                                         eq(AGENCIES_CACHE_KEY), any(), eq(Agency.class));
                         when(cachePort.getCacheStatus(AGENCIES_CACHE_KEY)).thenReturn("HIT");
 
@@ -226,7 +226,7 @@ class CalculateDistanceUseCaseTest {
                 @Test
                 @DisplayName("Deve paginar resultados corretamente")
                 void shouldPaginateResultsCorrectly() {
-                        doReturn(agencies).when(cachePort).getDataWithRequestControl(
+                        doReturn(agencies).when(cachePort).findAllWithCache(
                                         eq(AGENCIES_CACHE_KEY), any(), eq(Agency.class));
                         when(cachePort.getCacheStatus(AGENCIES_CACHE_KEY)).thenReturn("HIT");
 
@@ -246,7 +246,7 @@ class CalculateDistanceUseCaseTest {
                 @Test
                 @DisplayName("Deve lidar com página vazia corretamente")
                 void shouldHandleEmptyPageCorrectly() {
-                        doReturn(agencies).when(cachePort).getDataWithRequestControl(
+                        doReturn(agencies).when(cachePort).findAllWithCache(
                                         eq(AGENCIES_CACHE_KEY), any(), eq(Agency.class));
                         when(cachePort.getCacheStatus(AGENCIES_CACHE_KEY)).thenReturn("HIT");
 
@@ -267,7 +267,7 @@ class CalculateDistanceUseCaseTest {
                 @Test
                 @DisplayName("Deve lidar com lista de agências vazia")
                 void shouldHandleEmptyAgencyList() {
-                        doReturn(Collections.emptyList()).when(cachePort).getDataWithRequestControl(
+                        doReturn(Collections.emptyList()).when(cachePort).findAllWithCache(
                                         eq(AGENCIES_CACHE_KEY), any(), eq(Agency.class));
                         when(cachePort.getCacheStatus(AGENCIES_CACHE_KEY)).thenReturn("MISS");
 
@@ -290,7 +290,7 @@ class CalculateDistanceUseCaseTest {
                                                         .posY(new BigDecimal("999999.999999"))
                                                         .build());
 
-                        doReturn(extremeAgencies).when(cachePort).getDataWithRequestControl(
+                        doReturn(extremeAgencies).when(cachePort).findAllWithCache(
                                         eq(AGENCIES_CACHE_KEY), any(), eq(Agency.class));
                         when(cachePort.getCacheStatus(AGENCIES_CACHE_KEY)).thenReturn("HIT");
 
@@ -313,7 +313,7 @@ class CalculateDistanceUseCaseTest {
                                                         .posY(BigDecimal.ZERO)
                                                         .build());
 
-                        doReturn(zeroAgencies).when(cachePort).getDataWithRequestControl(
+                        doReturn(zeroAgencies).when(cachePort).findAllWithCache(
                                         eq(AGENCIES_CACHE_KEY), any(), eq(Agency.class));
                         when(cachePort.getCacheStatus(AGENCIES_CACHE_KEY)).thenReturn("HIT");
 

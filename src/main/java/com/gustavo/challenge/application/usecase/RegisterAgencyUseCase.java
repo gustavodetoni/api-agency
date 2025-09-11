@@ -29,25 +29,19 @@ public class RegisterAgencyUseCase implements UseCase<AgencyRequest, AgencyRespo
     public AgencyResponse execute(AgencyRequest request) {
         log.info("Iniciando cadastro de nova agência: {}", request.getName());
 
-        validateDuplicateName(request.getName());
+        if (agencyRepositoryPort.existsByName(request.getName())) {
+            log.warn("Tentativa de cadastro de agência com nome duplicado: {}", request.getName());
+            throw new AlreadyExistsException("Já existe uma agência com o nome " + request.getName());
+        }
 
         Agency agency = agencyMapper.toEntity(request);
+
         Agency savedAgency = agencyRepositoryPort.save(agency);
 
-        invalidateAgenciesCache();
+        cachePort.invalidCache(AGENCIES_CACHE_KEY);
+
         log.info("Agência cadastrada com sucesso: {} - ID: {}", savedAgency.getName(), savedAgency.getId());
 
         return agencyMapper.toResponse(savedAgency);
-    }
-
-    private void validateDuplicateName(String name) {
-        if (agencyRepositoryPort.existsByName(name)) {
-            log.warn("Tentativa de cadastro de agência com nome duplicado: {}", name);
-            throw new AlreadyExistsException("Já existe uma agência com o nome " + name);
-        }
-    }
-
-    private void invalidateAgenciesCache() {
-        cachePort.evictCache(AGENCIES_CACHE_KEY);
     }
 }

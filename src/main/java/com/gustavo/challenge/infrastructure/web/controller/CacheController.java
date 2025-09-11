@@ -23,7 +23,7 @@ public class CacheController {
     @Operation(summary = "Limpar todo o cache", description = "Remove todos os dados armazenados no cache Redis.")
     public ResponseEntity<String> clearAllCache() {
         log.info("Inicio do clear all cache");
-        cachePort.evictAllCache();
+        cachePort.invalidAllCache();
         log.info("Clear all cache concluído");
         return ResponseEntity.ok("Todos os caches foram limpos com sucesso!");
     }

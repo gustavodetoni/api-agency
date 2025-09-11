@@ -30,20 +30,32 @@ public class JwtAdapter implements TokenGeneratorPort {
 
     @Override
     public String generateAccessToken(String email, Role role) {
-        return JWT.create()
-                .withSubject(email)
-                .withClaim("role", role.name())
-                .withExpiresAt(new Date(System.currentTimeMillis() + accessTokenExpiration))
-                .sign(Algorithm.HMAC256(accessSecret));
+        try {
+            return JWT.create()
+                    .withSubject(email)
+                    .withClaim("role", role.name())
+                    .withExpiresAt(new Date(System.currentTimeMillis() + accessTokenExpiration))
+                    .sign(Algorithm.HMAC256(accessSecret));
+        } catch (Exception error) {
+            log.error("Falha ao gerar Access Token para usuário {} com role {}: {}",
+                    email, role, error.getMessage(), error);
+            return null;
+        }
     }
 
     @Override
     public String generateRefreshToken(String email, Role role) {
-        return JWT.create()
-                .withSubject(email)
-                .withClaim("role", role.name())
-                .withExpiresAt(new Date(System.currentTimeMillis() + refreshTokenExpiration))
-                .sign(Algorithm.HMAC256(refreshSecret));
+        try {
+            return JWT.create()
+                    .withSubject(email)
+                    .withClaim("role", role.name())
+                    .withExpiresAt(new Date(System.currentTimeMillis() + refreshTokenExpiration))
+                    .sign(Algorithm.HMAC256(refreshSecret));
+        } catch (Exception error) {
+            log.error("Falha ao gerar Refresh Token para usuário {} com role {}: {}",
+                    email, role, error.getMessage(), error);
+            return null;
+        }
     }
 
     @Override
@@ -59,13 +71,19 @@ public class JwtAdapter implements TokenGeneratorPort {
     @Override
     public String extractEmailFromAccessToken(String token) {
         DecodedJWT decodedJWT = decodeToken(token, accessSecret);
-        return decodedJWT != null ? decodedJWT.getSubject() : null;
+        if (decodedJWT == null) {
+            return null;
+        }
+        return decodedJWT.getSubject();
     }
 
     @Override
     public String extractEmailFromRefreshToken(String token) {
         DecodedJWT decodedJWT = decodeToken(token, refreshSecret);
-        return decodedJWT != null ? decodedJWT.getSubject() : null;
+        if (decodedJWT == null) {
+            return null;
+        }
+        return decodedJWT.getSubject();
     }
 
     @Override
@@ -82,7 +100,8 @@ public class JwtAdapter implements TokenGeneratorPort {
         try {
             JWT.require(Algorithm.HMAC256(secret)).build().verify(token);
             return true;
-        } catch (JWTVerificationException e) {
+        } catch (JWTVerificationException error) {
+            log.error("Token inválido: {}", error.getMessage());
             return false;
         }
     }
@@ -90,8 +109,8 @@ public class JwtAdapter implements TokenGeneratorPort {
     private DecodedJWT decodeToken(String token, String secret) {
         try {
             return JWT.require(Algorithm.HMAC256(secret)).build().verify(token);
-        } catch (JWTVerificationException e) {
-            log.error("Token inválido: {}", e.getMessage());
+        } catch (JWTVerificationException error) {
+            log.error("Token inválido: {}", error.getMessage());
             return null;
         }
     }

@@ -7,7 +7,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
-import java.util.UUID;
 
 @Repository
 @RequiredArgsConstructor
@@ -21,27 +20,12 @@ public class UserJpaRepositoryAdapter implements UserRepositoryPort {
     }
 
     @Override
-    public Optional<User> findById(UUID id) {
-        return userRepository.findById(id);
-    }
-
-    @Override
     public Optional<User> findByEmail(String email) {
         return userRepository.findByEmail(email);
     }
 
     @Override
-    public boolean existsById(UUID id) {
-        return userRepository.existsById(id);
-    }
-
-    @Override
     public boolean existsByEmail(String email) {
         return userRepository.findByEmail(email).isPresent();
-    }
-
-    @Override
-    public void deleteById(UUID id) {
-        userRepository.deleteById(id);
     }
 }

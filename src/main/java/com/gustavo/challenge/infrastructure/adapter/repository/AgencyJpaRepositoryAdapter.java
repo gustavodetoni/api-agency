@@ -7,8 +7,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
 
 @Repository
 @RequiredArgsConstructor
@@ -22,32 +20,12 @@ public class AgencyJpaRepositoryAdapter implements AgencyRepositoryPort {
     }
 
     @Override
-    public Optional<Agency> findById(UUID id) {
-        return agencyRepository.findById(id);
-    }
-
-    @Override
     public List<Agency> findAll() {
         return agencyRepository.findAll();
     }
 
     @Override
-    public List<Agency> findAllActive() {
-        return agencyRepository.findAllActive();
-    }
-
-    @Override
-    public boolean existsById(UUID id) {
-        return agencyRepository.existsById(id);
-    }
-
-    @Override
     public boolean existsByName(String name) {
         return agencyRepository.existsByName(name);
-    }
-
-    @Override
-    public void deleteById(UUID id) {
-        agencyRepository.deleteById(id);
     }
 }

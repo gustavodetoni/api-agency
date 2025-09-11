@@ -1,6 +1,6 @@
 package com.gustavo.challenge.application.shared;
 
 @FunctionalInterface
-public interface UseCase<I, O> {
-    O execute(I input);
+public interface UseCase<Input, Output> {
+    Output execute(Input input);
 }

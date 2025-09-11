@@ -31,21 +31,20 @@ public class LoginUseCase implements UseCase<LoginRequest, AuthResponse> {
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword()));
 
-        User user = getUserByEmail(request.getEmail());
-        AuthResponse response = generateAuthResponse(user);
+        User user = userRepositoryPort.findByEmail(request.getEmail()).orElse(null);
+        if (user == null) {
+            log.warn("Nenhum usuário encontrado com o email: {}", request.getEmail());
+            throw new NotFoundException(request.getEmail());
+        }
+
+        String accessToken = tokenGeneratorPort.generateAccessToken(user.getEmail(), user.getRole());
+
+        String refreshToken = tokenGeneratorPort.generateRefreshToken(user.getEmail(), user.getRole());
+
+        AuthResponse response = new AuthResponse(accessToken, refreshToken);
 
         log.info("Login realizado com sucesso para usuário: {}", user.getEmail());
+
         return response;
-    }
-
-    private User getUserByEmail(String email) {
-        return userRepositoryPort.findByEmail(email)
-                .orElseThrow(() -> new NotFoundException(email));
-    }
-
-    private AuthResponse generateAuthResponse(User user) {
-        var accessToken = tokenGeneratorPort.generateAccessToken(user.getEmail(), user.getRole());
-        var refreshToken = tokenGeneratorPort.generateRefreshToken(user.getEmail(), user.getRole());
-        return new AuthResponse(accessToken, refreshToken);
     }
 }

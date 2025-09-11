@@ -32,48 +32,43 @@ public class CalculateDistanceUseCase implements UseCase<DistanceRequest, Distan
     public DistancePageResponse execute(DistanceRequest request) {
         log.info("Iniciando cálculo de distâncias para posição: ({}, {})", request.getUserX(), request.getUserY());
 
-        List<Agency> agencies = cachePort.getDataWithRequestControl(
+        List<Agency> agencies = cachePort.findAllWithCache(
                 AGENCIES_CACHE_KEY,
-                this::loadAgenciesFromDatabase,
+                () -> {
+                    log.info("Carregando agências diretamente do banco de dados");
+                    return agencyRepositoryPort.findAll();
+                },
                 Agency.class);
 
         String cacheStatus = cachePort.getCacheStatus(AGENCIES_CACHE_KEY);
 
-        List<DistanceResponse> distances = agencies.stream()
-                .map(agency -> calculateDistanceToAgency(agency, request.getUserX(), request.getUserY()))
+        List<DistanceResponse> allDistances = agencies.stream()
+                .map(agency -> {
+                    BigDecimal dx = request.getUserX().subtract(agency.getPosX());
+                    BigDecimal dy = request.getUserY().subtract(agency.getPosY());
+                    BigDecimal sum = dx.pow(2).add(dy.pow(2));
+                    BigDecimal distance = BigDecimal.valueOf(Math.sqrt(sum.doubleValue()))
+                            .setScale(6, RoundingMode.HALF_UP);
+
+                    return new DistanceResponse(agency.getName(), distance);
+                })
                 .sorted(Comparator.comparing(DistanceResponse::getDistance))
                 .toList();
 
-        int totalElements = distances.size();
-        int startIndex = request.getPage() * request.getSize();
-        int endIndex = Math.min(startIndex + request.getSize(), totalElements);
+        int total = allDistances.size();
+        int fromIndex = Math.min(request.getPage() * request.getSize(), total);
+        int toIndex = Math.min(fromIndex + request.getSize(), total);
+        List<DistanceResponse> content = allDistances.subList(fromIndex, toIndex);
 
-        List<DistanceResponse> pageContent = distances.subList(startIndex, endIndex);
+        log.info("Cálculo de distâncias concluído. Total de agências processadas: {}", agencies.size());
 
-        log.info("Cálculo de distâncias concluído. {} agências processadas", agencies.size());
-
-        return new DistancePageResponse(
-                pageContent,
+        DistancePageResponse response = new DistancePageResponse(
+                content,
                 request.getPage(),
                 request.getSize(),
-                totalElements,
+                total,
                 cacheStatus);
-    }
 
-    private List<Agency> loadAgenciesFromDatabase() {
-        log.info("Buscando todas as agências do banco de dados");
-        return agencyRepositoryPort.findAll();
-    }
-
-    private DistanceResponse calculateDistanceToAgency(Agency agency, BigDecimal userX, BigDecimal userY) {
-        BigDecimal distance = euclidean(userX, userY, agency.getPosX(), agency.getPosY());
-        return new DistanceResponse(agency.getName(), distance);
-    }
-
-    private BigDecimal euclidean(BigDecimal x1, BigDecimal y1, BigDecimal x2, BigDecimal y2) {
-        BigDecimal dx = x1.subtract(x2);
-        BigDecimal dy = y1.subtract(y2);
-        BigDecimal sum = dx.pow(2).add(dy.pow(2));
-        return BigDecimal.valueOf(Math.sqrt(sum.doubleValue())).setScale(6, RoundingMode.HALF_UP);
+        return response;
     }
 }

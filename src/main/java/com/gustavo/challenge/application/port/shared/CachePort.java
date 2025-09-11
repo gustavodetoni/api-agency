@@ -4,11 +4,11 @@ import java.util.List;
 import java.util.function.Supplier;
 
 public interface CachePort {
-    <T> List<T> getDataWithRequestControl(String cacheKey, Supplier<List<T>> dataSupplier, Class<T> clazz);
+    <T> List<T> findAllWithCache(String cacheKey, Supplier<List<T>> dataSupplier, Class<T> clazz);
 
-    void evictCache(String cacheKey);
+    void invalidCache(String cacheKey);
 
-    void evictAllCache();
+    void invalidAllCache();
 
     String getCacheStatus(String cacheKey);
 }

@@ -1,0 +1,747 @@
+2025-09-10 00:00:06 [http-nio-8080-exec-6] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:00:06 [http-nio-8080-exec-6] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (23, 23)
+2025-09-10 00:00:07 [http-nio-8080-exec-6] INFO  c.g.c.i.adapter.service.RedisAdapter - Cache miss [agencies:all] - carregando do banco
+2025-09-10 00:00:07 [http-nio-8080-exec-6] INFO  c.g.c.a.u.CalculateDistanceUseCase - Buscando todas as agências do banco de dados
+2025-09-10 00:00:07 [http-nio-8080-exec-6] INFO  c.g.c.i.adapter.service.RedisAdapter - Cache atualizado [agencies:all] - 7 registros carregados
+2025-09-10 00:00:07 [http-nio-8080-exec-6] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 7 agências processadas
+2025-09-10 00:00:07 [http-nio-8080-exec-6] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:00:17 [http-nio-8080-exec-1] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:00:17 [http-nio-8080-exec-1] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (23, 23)
+2025-09-10 00:00:17 [http-nio-8080-exec-1] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 7 agências processadas
+2025-09-10 00:00:17 [http-nio-8080-exec-1] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:00:29 [http-nio-8080-exec-5] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:00:29 [http-nio-8080-exec-5] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (23, 23)
+2025-09-10 00:00:29 [http-nio-8080-exec-5] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 7 agências processadas
+2025-09-10 00:00:29 [http-nio-8080-exec-5] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:01:05 [http-nio-8080-exec-2] INFO  c.g.c.i.w.controller.CacheController - Inicio do clear all cache
+2025-09-10 00:01:05 [http-nio-8080-exec-2] INFO  c.g.c.i.w.controller.CacheController - Clear all cache concluído
+2025-09-10 00:04:36 [http-nio-8080-exec-6] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:04:36 [http-nio-8080-exec-6] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:04:36 [http-nio-8080-exec-6] INFO  c.g.c.i.adapter.service.RedisAdapter - Cache miss [agencies:all] - carregando do banco
+2025-09-10 00:04:36 [http-nio-8080-exec-6] INFO  c.g.c.a.u.CalculateDistanceUseCase - Buscando todas as agências do banco de dados
+2025-09-10 00:04:36 [http-nio-8080-exec-6] INFO  c.g.c.i.adapter.service.RedisAdapter - Cache atualizado [agencies:all] - 7 registros carregados
+2025-09-10 00:04:36 [http-nio-8080-exec-6] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 7 agências processadas
+2025-09-10 00:04:36 [http-nio-8080-exec-6] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:04:41 [http-nio-8080-exec-10] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:04:41 [http-nio-8080-exec-10] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:04:41 [http-nio-8080-exec-10] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 7 agências processadas
+2025-09-10 00:04:41 [http-nio-8080-exec-10] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:04:46 [http-nio-8080-exec-3] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:04:46 [http-nio-8080-exec-3] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:04:46 [http-nio-8080-exec-3] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 7 agências processadas
+2025-09-10 00:04:46 [http-nio-8080-exec-3] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:10:10 [http-nio-8080-exec-9] INFO  c.g.c.i.w.controller.AuthController - Inicio do login do usuário
+2025-09-10 00:10:10 [http-nio-8080-exec-9] INFO  c.g.c.a.usecase.LoginUseCase - Tentativa de login para usuário: contateste@gmail.com
+2025-09-10 00:10:10 [http-nio-8080-exec-9] INFO  c.g.c.a.usecase.LoginUseCase - Login realizado com sucesso para usuário: contateste@gmail.com
+2025-09-10 00:10:10 [http-nio-8080-exec-9] INFO  c.g.c.i.w.controller.AuthController - Login do usuário concluído
+2025-09-10 00:10:14 [http-nio-8080-exec-1] INFO  c.g.c.i.w.controller.AuthController - Inicio do login do usuário
+2025-09-10 00:10:14 [http-nio-8080-exec-1] INFO  c.g.c.a.usecase.LoginUseCase - Tentativa de login para usuário: contateste@gmail.com
+2025-09-10 00:10:14 [http-nio-8080-exec-1] INFO  c.g.c.a.usecase.LoginUseCase - Login realizado com sucesso para usuário: contateste@gmail.com
+2025-09-10 00:10:14 [http-nio-8080-exec-1] INFO  c.g.c.i.w.controller.AuthController - Login do usuário concluído
+2025-09-10 00:10:24 [http-nio-8080-exec-5] INFO  c.g.c.i.w.controller.AuthController - Inicio do refresh token do usuário
+2025-09-10 00:10:24 [http-nio-8080-exec-5] INFO  c.g.c.a.usecase.RefreshTokenUseCase - Tentativa de refresh token
+2025-09-10 00:10:24 [http-nio-8080-exec-5] WARN  c.g.c.a.usecase.RefreshTokenUseCase - Refresh token inválido fornecido
+2025-09-10 00:10:24 [http-nio-8080-exec-5] ERROR c.g.c.i.c.GlobalExceptionHandler - Erro de negócio: Invalid Refresh Token
+com.gustavo.challenge.domain.exception.InvalidTokenException: Invalid Refresh Token
+	at com.gustavo.challenge.application.usecase.RefreshTokenUseCase.execute(RefreshTokenUseCase.java:31)
+	at com.gustavo.challenge.infrastructure.web.controller.AuthController.refreshToken(AuthController.java:52)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.ObservationFilterChainDecorator$FilterObservation$SimpleFilterObservation.lambda$wrap$1(ObservationFilterChainDecorator.java:479)
+	at org.springframework.security.web.ObservationFilterChainDecorator$AroundFilterObservation$SimpleAroundFilterObservation.lambda$wrap$1(ObservationFilterChainDecorator.java:340)
+	at org.springframework.security.web.ObservationFilterChainDecorator.lambda$wrapSecured$0(ObservationFilterChainDecorator.java:82)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:128)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:101)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:125)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:119)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at com.gustavo.challenge.infrastructure.security.JwtAuthenticationFilter.doFilterInternal(JwtAuthenticationFilter.java:72)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$AroundFilterObservation$SimpleAroundFilterObservation.lambda$wrap$0(ObservationFilterChainDecorator.java:323)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:224)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.ServletRequestPathFilter.doFilter(ServletRequestPathFilter.java:52)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebSecurityConfiguration.java:319)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$4(HandlerMappingIntrospector.java:267)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:240)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:362)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:278)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:110)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:116)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1769)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1189)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:658)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-10 00:10:58 [http-nio-8080-exec-2] INFO  c.g.c.i.w.controller.AuthController - Inicio do refresh token do usuário
+2025-09-10 00:10:58 [http-nio-8080-exec-2] INFO  c.g.c.a.usecase.RefreshTokenUseCase - Tentativa de refresh token
+2025-09-10 00:10:58 [http-nio-8080-exec-2] INFO  c.g.c.a.usecase.RefreshTokenUseCase - Novos tokens gerados para usuário: contateste@gmail.com
+2025-09-10 00:10:58 [http-nio-8080-exec-2] INFO  c.g.c.i.w.controller.AuthController - Refresh token do usuário concluído
+2025-09-10 00:11:20 [http-nio-8080-exec-8] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:11:20 [http-nio-8080-exec-8] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:11:20 [http-nio-8080-exec-8] INFO  c.g.c.i.adapter.service.RedisAdapter - Cache miss [agencies:all] - carregando do banco
+2025-09-10 00:11:20 [http-nio-8080-exec-8] INFO  c.g.c.a.u.CalculateDistanceUseCase - Buscando todas as agências do banco de dados
+2025-09-10 00:11:20 [http-nio-8080-exec-8] INFO  c.g.c.i.adapter.service.RedisAdapter - Cache atualizado [agencies:all] - 7 registros carregados
+2025-09-10 00:11:20 [http-nio-8080-exec-8] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 7 agências processadas
+2025-09-10 00:11:20 [http-nio-8080-exec-8] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:11:39 [http-nio-8080-exec-2] INFO  c.g.c.i.w.c.AgencyController - Inicio da criação da agência
+2025-09-10 00:11:39 [http-nio-8080-exec-2] INFO  c.g.c.a.u.RegisterAgencyUseCase - Iniciando cadastro de nova agência: Teste User
+2025-09-10 00:11:39 [http-nio-8080-exec-2] INFO  c.g.c.a.u.RegisterAgencyUseCase - Agência cadastrada com sucesso: Teste User - ID: 9db306f0-b691-4f34-8b4f-d613ad0eacfa
+2025-09-10 00:11:39 [http-nio-8080-exec-2] INFO  c.g.c.i.w.c.AgencyController - Agência criada com sucesso
+2025-09-10 00:12:32 [http-nio-8080-exec-7] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:12:32 [http-nio-8080-exec-7] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:12:32 [http-nio-8080-exec-7] INFO  c.g.c.i.adapter.service.RedisAdapter - Cache miss [agencies:all] - carregando do banco
+2025-09-10 00:12:32 [http-nio-8080-exec-7] INFO  c.g.c.a.u.CalculateDistanceUseCase - Buscando todas as agências do banco de dados
+2025-09-10 00:12:32 [http-nio-8080-exec-7] INFO  c.g.c.i.adapter.service.RedisAdapter - Cache atualizado [agencies:all] - 8 registros carregados
+2025-09-10 00:12:32 [http-nio-8080-exec-7] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 8 agências processadas
+2025-09-10 00:12:32 [http-nio-8080-exec-7] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:12:56 [http-nio-8080-exec-3] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:12:56 [http-nio-8080-exec-3] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:12:56 [http-nio-8080-exec-3] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 8 agências processadas
+2025-09-10 00:12:56 [http-nio-8080-exec-3] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:13:03 [http-nio-8080-exec-7] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:13:03 [http-nio-8080-exec-7] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:13:03 [http-nio-8080-exec-7] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 8 agências processadas
+2025-09-10 00:13:03 [http-nio-8080-exec-7] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:13:03 [http-nio-8080-exec-6] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:13:03 [http-nio-8080-exec-6] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:13:03 [http-nio-8080-exec-6] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 8 agências processadas
+2025-09-10 00:13:03 [http-nio-8080-exec-6] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:13:03 [http-nio-8080-exec-8] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:13:03 [http-nio-8080-exec-8] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:13:03 [http-nio-8080-exec-8] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 8 agências processadas
+2025-09-10 00:13:03 [http-nio-8080-exec-8] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:13:04 [http-nio-8080-exec-9] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:13:04 [http-nio-8080-exec-9] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:13:04 [http-nio-8080-exec-9] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 8 agências processadas
+2025-09-10 00:13:04 [http-nio-8080-exec-9] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:13:04 [http-nio-8080-exec-10] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:13:04 [http-nio-8080-exec-10] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:13:04 [http-nio-8080-exec-10] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 8 agências processadas
+2025-09-10 00:13:04 [http-nio-8080-exec-10] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:13:05 [http-nio-8080-exec-1] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:13:05 [http-nio-8080-exec-1] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:13:05 [http-nio-8080-exec-1] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 8 agências processadas
+2025-09-10 00:13:05 [http-nio-8080-exec-1] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:13:07 [http-nio-8080-exec-2] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:13:07 [http-nio-8080-exec-2] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:13:07 [http-nio-8080-exec-2] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 8 agências processadas
+2025-09-10 00:13:07 [http-nio-8080-exec-2] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:13:09 [http-nio-8080-exec-5] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:13:09 [http-nio-8080-exec-5] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:13:09 [http-nio-8080-exec-5] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 8 agências processadas
+2025-09-10 00:13:09 [http-nio-8080-exec-5] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:13:12 [http-nio-8080-exec-6] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:13:12 [http-nio-8080-exec-6] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:13:12 [http-nio-8080-exec-6] INFO  c.g.c.i.adapter.service.RedisAdapter - Cache miss [agencies:all] - carregando do banco
+2025-09-10 00:13:12 [http-nio-8080-exec-6] INFO  c.g.c.a.u.CalculateDistanceUseCase - Buscando todas as agências do banco de dados
+2025-09-10 00:13:12 [http-nio-8080-exec-6] INFO  c.g.c.i.adapter.service.RedisAdapter - Cache atualizado [agencies:all] - 8 registros carregados
+2025-09-10 00:13:12 [http-nio-8080-exec-6] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 8 agências processadas
+2025-09-10 00:13:12 [http-nio-8080-exec-6] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:13:25 [http-nio-8080-exec-1] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:13:25 [http-nio-8080-exec-1] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:13:25 [http-nio-8080-exec-1] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 8 agências processadas
+2025-09-10 00:13:25 [http-nio-8080-exec-1] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:13:25 [http-nio-8080-exec-3] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:13:25 [http-nio-8080-exec-3] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:13:25 [http-nio-8080-exec-3] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 8 agências processadas
+2025-09-10 00:13:25 [http-nio-8080-exec-3] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:16:44 [http-nio-8080-exec-4] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:16:44 [http-nio-8080-exec-4] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:16:44 [http-nio-8080-exec-4] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 8 agências processadas
+2025-09-10 00:16:44 [http-nio-8080-exec-4] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:34:19 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-09-10 00:34:19 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-09-10 00:34:19 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-09-10 00:34:19 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2025-09-10 00:34:19 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2025-09-10 00:34:37 [main] INFO  c.g.challenge.ChallengeApplication - Starting ChallengeApplication using Java 21.0.8 with PID 17848 (C:\Users\gusta\Desktop\projects\challenge\target\classes started by gusta in C:\Users\gusta\Desktop\projects\challenge)
+2025-09-10 00:34:37 [main] INFO  c.g.challenge.ChallengeApplication - No active profile set, falling back to 1 default profile: "default"
+2025-09-10 00:34:38 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2025-09-10 00:34:38 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-09-10 00:34:38 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 161 ms. Found 2 JPA repository interfaces.
+2025-09-10 00:34:38 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2025-09-10 00:34:38 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2025-09-10 00:34:38 [main] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.gustavo.challenge.domain.repository.AgencyRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2025-09-10 00:34:38 [main] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.gustavo.challenge.domain.repository.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2025-09-10 00:34:38 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 12 ms. Found 0 Redis repository interfaces.
+2025-09-10 00:34:39 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2025-09-10 00:34:39 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-09-10 00:34:39 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.44]
+2025-09-10 00:34:39 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-09-10 00:34:39 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2829 ms
+2025-09-10 00:34:40 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-09-10 00:34:40 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@30cb223b
+2025-09-10 00:34:40 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-09-10 00:34:40 [main] INFO  org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:5444/challenge (PostgreSQL 14.18)
+2025-09-10 00:34:41 [main] INFO  o.f.core.internal.command.DbValidate - Successfully validated 3 migrations (execution time 00:00.047s)
+2025-09-10 00:34:41 [main] INFO  o.f.core.internal.command.DbMigrate - Current version of schema "public": 3
+2025-09-10 00:34:41 [main] INFO  o.f.core.internal.command.DbMigrate - Schema "public" is up to date. No migration necessary.
+2025-09-10 00:34:41 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-09-10 00:34:41 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.26.Final
+2025-09-10 00:34:41 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2025-09-10 00:34:41 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-09-10 00:34:41 [main] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 14.18
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-09-10 00:34:43 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-09-10 00:34:43 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-09-10 00:34:43 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-09-10 00:34:44 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2025-09-10 00:34:44 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-09-10 00:34:45 [main] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 4 endpoints beneath base path '/actuator'
+2025-09-10 00:34:48 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2025-09-10 00:34:48 [main] INFO  c.g.challenge.ChallengeApplication - Started ChallengeApplication in 11.99 seconds (process running for 12.587)
+2025-09-10 00:34:51 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-09-10 00:34:51 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-09-10 00:34:51 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2025-09-10 00:38:34 [http-nio-8080-exec-6] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:38:34 [http-nio-8080-exec-6] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:38:35 [http-nio-8080-exec-6] INFO  c.g.c.i.adapter.service.RedisAdapter - Cache miss [agencies:all] - carregando do banco
+2025-09-10 00:38:35 [http-nio-8080-exec-6] INFO  c.g.c.a.u.CalculateDistanceUseCase - Buscando todas as agências do banco de dados
+2025-09-10 00:38:35 [http-nio-8080-exec-6] INFO  c.g.c.i.adapter.service.RedisAdapter - Cache atualizado [agencies:all] - 8 registros carregados
+2025-09-10 00:38:35 [http-nio-8080-exec-6] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 8 agências processadas
+2025-09-10 00:38:35 [http-nio-8080-exec-6] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:38:46 [http-nio-8080-exec-10] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:38:46 [http-nio-8080-exec-10] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:38:46 [http-nio-8080-exec-10] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 8 agências processadas
+2025-09-10 00:38:46 [http-nio-8080-exec-10] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:39:16 [http-nio-8080-exec-6] ERROR c.g.c.i.c.GlobalExceptionHandler - Erro de acesso negado: Access Denied
+org.springframework.security.authorization.AuthorizationDeniedException: Access Denied
+	at org.springframework.security.authorization.method.ThrowingMethodAuthorizationDeniedHandler.handleDeniedInvocation(ThrowingMethodAuthorizationDeniedHandler.java:38)
+	at org.springframework.security.authorization.method.PreAuthorizeAuthorizationManager.handleDeniedInvocation(PreAuthorizeAuthorizationManager.java:108)
+	at org.springframework.security.authorization.ObservationAuthorizationManager.handleDeniedInvocation(ObservationAuthorizationManager.java:117)
+	at org.springframework.security.authorization.method.AuthorizationManagerBeforeMethodInterceptor.handle(AuthorizationManagerBeforeMethodInterceptor.java:287)
+	at org.springframework.security.authorization.method.AuthorizationManagerBeforeMethodInterceptor.attemptAuthorization(AuthorizationManagerBeforeMethodInterceptor.java:260)
+	at org.springframework.security.authorization.method.AuthorizationManagerBeforeMethodInterceptor.invoke(AuthorizationManagerBeforeMethodInterceptor.java:196)
+	at org.springframework.security.config.annotation.method.configuration.DeferringMethodInterceptor.invoke(DeferringMethodInterceptor.java:44)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+	at com.gustavo.challenge.infrastructure.web.controller.AgencyController$$SpringCGLIB$$0.registerAgency(<generated>)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.ObservationFilterChainDecorator$FilterObservation$SimpleFilterObservation.lambda$wrap$1(ObservationFilterChainDecorator.java:479)
+	at org.springframework.security.web.ObservationFilterChainDecorator$AroundFilterObservation$SimpleAroundFilterObservation.lambda$wrap$1(ObservationFilterChainDecorator.java:340)
+	at org.springframework.security.web.ObservationFilterChainDecorator.lambda$wrapSecured$0(ObservationFilterChainDecorator.java:82)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:128)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:101)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:125)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:119)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at com.gustavo.challenge.infrastructure.security.JwtAuthenticationFilter.doFilterInternal(JwtAuthenticationFilter.java:72)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$AroundFilterObservation$SimpleAroundFilterObservation.lambda$wrap$0(ObservationFilterChainDecorator.java:323)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:224)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.ServletRequestPathFilter.doFilter(ServletRequestPathFilter.java:52)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebSecurityConfiguration.java:319)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$4(HandlerMappingIntrospector.java:267)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:240)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:362)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:278)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:110)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:116)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1769)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1189)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:658)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-10 00:39:31 [http-nio-8080-exec-1] INFO  c.g.c.i.w.controller.AuthController - Inicio do login do usuário
+2025-09-10 00:39:31 [http-nio-8080-exec-1] INFO  c.g.c.a.usecase.LoginUseCase - Tentativa de login para usuário: gustavodetoni2407@gmail.com
+2025-09-10 00:39:32 [http-nio-8080-exec-1] INFO  c.g.c.a.usecase.LoginUseCase - Login realizado com sucesso para usuário: gustavodetoni2407@gmail.com
+2025-09-10 00:39:32 [http-nio-8080-exec-1] INFO  c.g.c.i.w.controller.AuthController - Login do usuário concluído
+2025-09-10 00:39:46 [http-nio-8080-exec-2] INFO  c.g.c.i.w.c.AgencyController - Inicio da criação da agência
+2025-09-10 00:39:46 [http-nio-8080-exec-2] INFO  c.g.c.a.u.RegisterAgencyUseCase - Iniciando cadastro de nova agência: Teste User
+2025-09-10 00:39:46 [http-nio-8080-exec-2] WARN  c.g.c.a.u.RegisterAgencyUseCase - Tentativa de cadastro de agência com nome duplicado: Teste User
+2025-09-10 00:39:46 [http-nio-8080-exec-2] ERROR c.g.c.i.c.GlobalExceptionHandler - Erro de conflito: Já existe uma agência com o nome Teste User
+com.gustavo.challenge.domain.exception.AlreadyExistsException: Já existe uma agência com o nome Teste User
+	at com.gustavo.challenge.application.usecase.RegisterAgencyUseCase.validateDuplicateName(RegisterAgencyUseCase.java:46)
+	at com.gustavo.challenge.application.usecase.RegisterAgencyUseCase.execute(RegisterAgencyUseCase.java:32)
+	at com.gustavo.challenge.infrastructure.web.controller.AgencyController.registerAgency(AgencyController.java:43)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.security.authorization.method.AuthorizationManagerBeforeMethodInterceptor.proceed(AuthorizationManagerBeforeMethodInterceptor.java:268)
+	at org.springframework.security.authorization.method.AuthorizationManagerBeforeMethodInterceptor.attemptAuthorization(AuthorizationManagerBeforeMethodInterceptor.java:263)
+	at org.springframework.security.authorization.method.AuthorizationManagerBeforeMethodInterceptor.invoke(AuthorizationManagerBeforeMethodInterceptor.java:196)
+	at org.springframework.security.config.annotation.method.configuration.DeferringMethodInterceptor.invoke(DeferringMethodInterceptor.java:44)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+	at com.gustavo.challenge.infrastructure.web.controller.AgencyController$$SpringCGLIB$$0.registerAgency(<generated>)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.ObservationFilterChainDecorator$FilterObservation$SimpleFilterObservation.lambda$wrap$1(ObservationFilterChainDecorator.java:479)
+	at org.springframework.security.web.ObservationFilterChainDecorator$AroundFilterObservation$SimpleAroundFilterObservation.lambda$wrap$1(ObservationFilterChainDecorator.java:340)
+	at org.springframework.security.web.ObservationFilterChainDecorator.lambda$wrapSecured$0(ObservationFilterChainDecorator.java:82)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:128)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:101)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:125)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:119)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at com.gustavo.challenge.infrastructure.security.JwtAuthenticationFilter.doFilterInternal(JwtAuthenticationFilter.java:72)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240)
+	at org.springframework.security.web.ObservationFilterChainDecorator$AroundFilterObservation$SimpleAroundFilterObservation.lambda$wrap$0(ObservationFilterChainDecorator.java:323)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:224)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.ServletRequestPathFilter.doFilter(ServletRequestPathFilter.java:52)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebSecurityConfiguration.java:319)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$4(HandlerMappingIntrospector.java:267)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:240)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:362)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:278)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:110)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:116)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1769)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1189)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:658)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-10 00:39:53 [http-nio-8080-exec-8] INFO  c.g.c.i.w.c.AgencyController - Inicio da criação da agência
+2025-09-10 00:39:53 [http-nio-8080-exec-8] INFO  c.g.c.a.u.RegisterAgencyUseCase - Iniciando cadastro de nova agência: Teste Admin
+2025-09-10 00:39:53 [http-nio-8080-exec-8] INFO  c.g.c.a.u.RegisterAgencyUseCase - Agência cadastrada com sucesso: Teste Admin - ID: 24381183-f5c4-4990-9427-17a637ac0009
+2025-09-10 00:39:53 [http-nio-8080-exec-8] INFO  c.g.c.i.w.c.AgencyController - Agência criada com sucesso
+2025-09-10 00:39:57 [http-nio-8080-exec-9] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:39:57 [http-nio-8080-exec-9] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:39:57 [http-nio-8080-exec-9] INFO  c.g.c.i.adapter.service.RedisAdapter - Cache miss [agencies:all] - carregando do banco
+2025-09-10 00:39:57 [http-nio-8080-exec-9] INFO  c.g.c.a.u.CalculateDistanceUseCase - Buscando todas as agências do banco de dados
+2025-09-10 00:39:57 [http-nio-8080-exec-9] INFO  c.g.c.i.adapter.service.RedisAdapter - Cache atualizado [agencies:all] - 9 registros carregados
+2025-09-10 00:39:57 [http-nio-8080-exec-9] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 9 agências processadas
+2025-09-10 00:39:57 [http-nio-8080-exec-9] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:40:39 [http-nio-8080-exec-7] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:40:39 [http-nio-8080-exec-7] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:40:39 [http-nio-8080-exec-7] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 9 agências processadas
+2025-09-10 00:40:39 [http-nio-8080-exec-7] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:40:39 [http-nio-8080-exec-9] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:40:39 [http-nio-8080-exec-9] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:40:39 [http-nio-8080-exec-9] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 9 agências processadas
+2025-09-10 00:40:39 [http-nio-8080-exec-9] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:40:40 [http-nio-8080-exec-10] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:40:40 [http-nio-8080-exec-10] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:40:40 [http-nio-8080-exec-10] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 9 agências processadas
+2025-09-10 00:40:40 [http-nio-8080-exec-10] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:40:40 [http-nio-8080-exec-1] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:40:40 [http-nio-8080-exec-1] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:40:40 [http-nio-8080-exec-1] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 9 agências processadas
+2025-09-10 00:40:40 [http-nio-8080-exec-1] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:40:40 [http-nio-8080-exec-4] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:40:40 [http-nio-8080-exec-4] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:40:40 [http-nio-8080-exec-4] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 9 agências processadas
+2025-09-10 00:40:40 [http-nio-8080-exec-4] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:40:43 [http-nio-8080-exec-2] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:40:43 [http-nio-8080-exec-2] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:40:43 [http-nio-8080-exec-2] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 9 agências processadas
+2025-09-10 00:40:43 [http-nio-8080-exec-2] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:40:45 [http-nio-8080-exec-5] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:40:45 [http-nio-8080-exec-5] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:40:45 [http-nio-8080-exec-5] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 9 agências processadas
+2025-09-10 00:40:45 [http-nio-8080-exec-5] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:40:54 [http-nio-8080-exec-7] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:40:54 [http-nio-8080-exec-7] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:40:54 [http-nio-8080-exec-7] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 9 agências processadas
+2025-09-10 00:40:54 [http-nio-8080-exec-7] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:41:00 [http-nio-8080-exec-10] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:41:00 [http-nio-8080-exec-10] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:41:00 [http-nio-8080-exec-10] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 9 agências processadas
+2025-09-10 00:41:00 [http-nio-8080-exec-10] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:41:09 [http-nio-8080-exec-3] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:41:09 [http-nio-8080-exec-3] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:41:09 [http-nio-8080-exec-3] INFO  c.g.c.i.adapter.service.RedisAdapter - Cache miss [agencies:all] - carregando do banco
+2025-09-10 00:41:09 [http-nio-8080-exec-3] INFO  c.g.c.a.u.CalculateDistanceUseCase - Buscando todas as agências do banco de dados
+2025-09-10 00:41:09 [http-nio-8080-exec-3] INFO  c.g.c.i.adapter.service.RedisAdapter - Cache atualizado [agencies:all] - 9 registros carregados
+2025-09-10 00:41:09 [http-nio-8080-exec-3] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 9 agências processadas
+2025-09-10 00:41:09 [http-nio-8080-exec-3] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:41:48 [http-nio-8080-exec-4] ERROR c.g.c.i.adapter.service.JwtAdapter - Token inválido: The Token's Signature resulted invalid when verified using the Algorithm: HmacSHA256
+2025-09-10 00:42:11 [http-nio-8080-exec-9] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:42:11 [http-nio-8080-exec-9] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:42:11 [http-nio-8080-exec-9] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 9 agências processadas
+2025-09-10 00:42:11 [http-nio-8080-exec-9] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:42:18 [http-nio-8080-exec-3] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:42:18 [http-nio-8080-exec-3] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:42:18 [http-nio-8080-exec-3] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 9 agências processadas
+2025-09-10 00:42:18 [http-nio-8080-exec-3] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:42:18 [http-nio-8080-exec-2] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:42:18 [http-nio-8080-exec-2] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:42:18 [http-nio-8080-exec-2] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 9 agências processadas
+2025-09-10 00:42:18 [http-nio-8080-exec-2] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:42:18 [http-nio-8080-exec-5] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:42:18 [http-nio-8080-exec-5] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:42:18 [http-nio-8080-exec-5] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 9 agências processadas
+2025-09-10 00:42:18 [http-nio-8080-exec-5] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:42:19 [http-nio-8080-exec-6] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:42:19 [http-nio-8080-exec-6] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:42:19 [http-nio-8080-exec-6] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 9 agências processadas
+2025-09-10 00:42:19 [http-nio-8080-exec-6] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:42:19 [http-nio-8080-exec-8] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:42:19 [http-nio-8080-exec-8] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:42:19 [http-nio-8080-exec-8] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 9 agências processadas
+2025-09-10 00:42:19 [http-nio-8080-exec-8] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:42:19 [http-nio-8080-exec-7] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:42:19 [http-nio-8080-exec-7] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:42:19 [http-nio-8080-exec-7] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 9 agências processadas
+2025-09-10 00:42:19 [http-nio-8080-exec-7] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:42:20 [http-nio-8080-exec-9] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:42:20 [http-nio-8080-exec-9] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:42:20 [http-nio-8080-exec-9] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 9 agências processadas
+2025-09-10 00:42:20 [http-nio-8080-exec-9] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:42:23 [http-nio-8080-exec-4] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:42:23 [http-nio-8080-exec-4] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:42:23 [http-nio-8080-exec-4] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 9 agências processadas
+2025-09-10 00:42:23 [http-nio-8080-exec-4] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:42:27 [http-nio-8080-exec-3] INFO  c.g.c.i.w.c.AgencyController - Inicio da busca de agências
+2025-09-10 00:42:27 [http-nio-8080-exec-3] INFO  c.g.c.a.u.CalculateDistanceUseCase - Iniciando cálculo de distâncias para posição: (-43, -432)
+2025-09-10 00:42:27 [http-nio-8080-exec-3] INFO  c.g.c.i.adapter.service.RedisAdapter - Cache miss [agencies:all] - carregando do banco
+2025-09-10 00:42:27 [http-nio-8080-exec-3] INFO  c.g.c.a.u.CalculateDistanceUseCase - Buscando todas as agências do banco de dados
+2025-09-10 00:42:27 [http-nio-8080-exec-3] INFO  c.g.c.i.adapter.service.RedisAdapter - Cache atualizado [agencies:all] - 9 registros carregados
+2025-09-10 00:42:27 [http-nio-8080-exec-3] INFO  c.g.c.a.u.CalculateDistanceUseCase - Cálculo de distâncias concluído. 9 agências processadas
+2025-09-10 00:42:27 [http-nio-8080-exec-3] INFO  c.g.c.i.w.c.AgencyController - Busca de agências concluída
+2025-09-10 00:57:19 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-09-10 00:57:19 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-09-10 00:57:19 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-09-10 00:57:19 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2025-09-10 00:57:19 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

@@ -77,7 +77,7 @@ class RegisterAgencyUseCaseTest {
                         verify(agencyRepositoryPort).existsByName(agencyRequest.getName());
                         verify(agencyMapper).toEntity(agencyRequest);
                         verify(agencyRepositoryPort).save(agency);
-                        verify(cachePort).evictCache(AGENCIES_CACHE_KEY);
+                        verify(cachePort).invalidCache(AGENCIES_CACHE_KEY);
                         verify(agencyMapper).toResponse(agency);
                         assertThat(result).isEqualTo(agencyResponse);
                 }
@@ -122,7 +122,7 @@ class RegisterAgencyUseCaseTest {
                         verify(agencyRepositoryPort).existsByName(agencyRequest.getName());
                         verify(agencyMapper).toEntity(agencyRequest);
                         verify(agencyRepositoryPort).save(updatedAgency);
-                        verify(cachePort).evictCache(AGENCIES_CACHE_KEY);
+                        verify(cachePort).invalidCache(AGENCIES_CACHE_KEY);
                         verify(agencyMapper).toResponse(updatedAgency);
                         assertThat(result).isEqualTo(updatedResponse);
                 }
@@ -155,7 +155,7 @@ class RegisterAgencyUseCaseTest {
                         verify(agencyRepositoryPort).existsByName(agencyRequest.getName());
                         verify(agencyMapper).toEntity(agencyRequest);
                         verify(agencyRepositoryPort).save(updatedAgency);
-                        verify(cachePort).evictCache(AGENCIES_CACHE_KEY);
+                        verify(cachePort).invalidCache(AGENCIES_CACHE_KEY);
                         verify(agencyMapper).toResponse(updatedAgency);
                         assertThat(result).isEqualTo(updatedResponse);
                 }
@@ -188,7 +188,7 @@ class RegisterAgencyUseCaseTest {
                         verify(agencyRepositoryPort).existsByName(agencyRequest.getName());
                         verify(agencyMapper).toEntity(agencyRequest);
                         verify(agencyRepositoryPort).save(updatedAgency);
-                        verify(cachePort).evictCache(AGENCIES_CACHE_KEY);
+                        verify(cachePort).invalidCache(AGENCIES_CACHE_KEY);
                         verify(agencyMapper).toResponse(updatedAgency);
                         assertThat(result).isEqualTo(updatedResponse);
                 }

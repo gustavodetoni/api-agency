@@ -30,7 +30,19 @@ public class RedisAdapter implements CachePort {
     private static final String DATA_SUFFIX = ":data";
 
     @Override
-    public <T> List<T> getDataWithRequestControl(String cacheKey, Supplier<List<T>> dataSupplier, Class<T> clazz) {
+    public void invalidCache(String cacheKey) {
+        CacheKey key = new CacheKey(cacheKey);
+        redisTemplate.delete(key.data());
+        redisTemplate.delete(key.counter());
+    }
+
+    @Override
+    public void invalidAllCache() {
+        redisTemplate.getConnectionFactory().getConnection().serverCommands().flushAll();
+    }
+
+    @Override
+    public <T> List<T> findAllWithCache(String cacheKey, Supplier<List<T>> dataSupplier, Class<T> clazz) {
         CacheKey key = new CacheKey(cacheKey);
 
         try {
@@ -58,18 +70,6 @@ public class RedisAdapter implements CachePort {
             log.error("Erro no cache [{}]: {}", cacheKey, error.getMessage());
             return dataSupplier.get();
         }
-    }
-
-    @Override
-    public void evictCache(String cacheKey) {
-        CacheKey key = new CacheKey(cacheKey);
-        redisTemplate.delete(key.data());
-        redisTemplate.delete(key.counter());
-    }
-
-    @Override
-    public void evictAllCache() {
-        redisTemplate.getConnectionFactory().getConnection().serverCommands().flushAll();
     }
 
     @Override

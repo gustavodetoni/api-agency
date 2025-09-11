@@ -27,19 +27,17 @@ public class RegisterUserUseCase implements UseCase<RegisterRequest, UserRespons
     public UserResponse execute(RegisterRequest request) {
         log.info("Iniciando registro de novo usuário: {}", request.getEmail());
 
-        validateEmailNotExists(request.getEmail());
+        if (userRepositoryPort.existsByEmail(request.getEmail())) {
+            log.warn("Tentativa de registro com email já existente: {}", request.getEmail());
+            throw new AlreadyExistsException(request.getEmail());
+        }
 
         User user = userMapper.toEntity(request, passwordEncoder.encode(request.getPassword()));
+
         User savedUser = userRepositoryPort.save(user);
 
         log.info("Usuário registrado com sucesso: {} - ID: {}", savedUser.getEmail(), savedUser.getId());
-        return userMapper.toResponse(savedUser);
-    }
 
-    private void validateEmailNotExists(String email) {
-        if (userRepositoryPort.existsByEmail(email)) {
-            log.warn("Tentativa de registro com email já existente: {}", email);
-            throw new AlreadyExistsException(email);
-        }
+        return userMapper.toResponse(savedUser);
     }
 }

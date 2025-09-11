@@ -32,17 +32,21 @@ public class RefreshTokenUseCase implements UseCase<RefreshTokenRequest, AuthRes
         }
 
         String email = tokenGeneratorPort.extractEmailFromRefreshToken(request.getRefreshToken());
-        User user = getUserByEmail(email);
+
+        User user = userRepositoryPort.findByEmail(email).orElse(null);
+        if (user == null) {
+            log.warn("Nenhum usuário encontrado com o email: {}", email);
+            throw new NotFoundException(email);
+        }
 
         String newAccessToken = tokenGeneratorPort.generateAccessToken(user.getEmail(), user.getRole());
+
         String newRefreshToken = tokenGeneratorPort.generateRefreshToken(user.getEmail(), user.getRole());
 
-        log.info("Novos tokens gerados para usuário: {}", user.getEmail());
-        return new AuthResponse(newAccessToken, newRefreshToken);
-    }
+        AuthResponse response = new AuthResponse(newAccessToken, newRefreshToken);
 
-    private User getUserByEmail(String email) {
-        return userRepositoryPort.findByEmail(email)
-                .orElseThrow(() -> new NotFoundException(email));
+        log.info("Novos tokens gerados para usuário: {}", user.getEmail());
+
+        return response;
     }
 }
